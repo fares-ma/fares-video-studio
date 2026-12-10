@@ -5,14 +5,16 @@
   "description": "AI Tech Reels Production Engine (Remotion v4 + 2.5D Infinite Canvas)",
   "scripts": {
     "studio": "remotion studio",
-    "render:pilot": "remotion render PilotReel out/pilot-reel.mp4",
+    "audio:process": "python scripts/process-audio.py",
+    "audio:transcribe": "python scripts/transcribe.py",
+    "audio:envelope": "node scripts/audio-envelope.mjs",
     "prepare:poses": "python scripts/extract-poses.py",
-    "prepare:sfx": "node scripts/generate-sfx.mjs",
+    "prepare:sfx": "python scripts/generate-sfx.py",
     "prepare:texture": "node scripts/generate-texture.mjs",
-    "audio:process": "node scripts/process-audio.mjs",
-    "audio:transcribe": "node scripts/transcribe-audio.mjs",
-    "typecheck": "tsc --noEmit",
-    "render:intro": "remotion render IntroReel out/intro-reel.mp4"
+    "render:intro": "remotion render IntroReel out/intro-reel.mp4",
+    "render:pilot": "remotion render PilotReel out/pilot-reel.mp4",
+    "still": "remotion still",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
