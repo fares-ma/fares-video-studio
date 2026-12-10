@@ -1,0 +1,9 @@
+node_modules/
+out/
+tmp/
+whisper.cpp/
+.remotion/
+scratch/
+*.log
+recordings/
+*.wav.bak

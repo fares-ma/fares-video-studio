@@ -1,0 +1,35 @@
+{
+  "name": "my-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Tech Reels Production Engine (Remotion v4 + 2.5D Infinite Canvas)",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:pilot": "remotion render PilotReel out/pilot-reel.mp4",
+    "prepare:poses": "node scripts/normalize-poses.mjs",
+    "prepare:sfx": "node scripts/generate-sfx.mjs",
+    "prepare:texture": "node scripts/generate-texture.mjs",
+    "audio:process": "node scripts/process-audio.mjs",
+    "audio:transcribe": "node scripts/transcribe-audio.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/readex-pro": "^5.3.1",
+    "@remotion/captions": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/install-whisper-cpp": "4.0.549",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "sharp": "0.35.6",
+    "typescript": "^5.8.3"
+  }
+}
