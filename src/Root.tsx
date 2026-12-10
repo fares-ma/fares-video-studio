@@ -1,5 +1,6 @@
 import React from "react";
 import { Composition } from "remotion";
+import { FontCompare } from "./compositions/FontCompare";
 import { ReelComposition, type ReelCompositionProps } from "./ReelComposition";
 import { introReelTimeline } from "./data/introReelTimeline";
 import { pilotTimeline } from "./data/pilotTimeline";
@@ -30,6 +31,14 @@ export const RemotionRoot: React.FC = () => {
         width={VIDEO_CONFIG.width}
         height={VIDEO_CONFIG.height}
         defaultProps={{ timeline: pilotTimeline } satisfies ReelCompositionProps}
+      />
+      <Composition
+        id="FontCompare"
+        component={FontCompare}
+        durationInFrames={1}
+        fps={VIDEO_CONFIG.fps}
+        width={VIDEO_CONFIG.width}
+        height={VIDEO_CONFIG.height}
       />
     </>
   );
