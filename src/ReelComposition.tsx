@@ -12,6 +12,7 @@ import { BackgroundLayer } from "./components/BackgroundLayer";
 import { MascotTrack } from "./components/MascotTrack";
 import { SceneContent } from "./components/SceneContent";
 import { WorldDecor } from "./components/WorldDecor";
+import { loudnessAt } from "./engine/audio";
 import { cameraAt, computeStations, LEAD_FRAMES, sceneFrames } from "./engine/camera";
 import { VIDEO_CONFIG } from "./tokens/theme";
 import type { ReelTimeline } from "./types/timeline";
@@ -46,7 +47,19 @@ export const ReelComposition: React.FC<ReelCompositionProps> = ({ timeline }) =>
 
       {timeline.audio ? <Audio src={staticFile(timeline.audio)} volume={1} /> : null}
       {timeline.bed ? (
-        <Audio src={staticFile(timeline.bed.src)} volume={timeline.bed.volume ?? 0.12} loop />
+        <Audio
+          src={staticFile(timeline.bed.src)}
+          loop
+          // rhythmic bed: fades in/out and ducks under the voice
+          volume={(f) => {
+            const base = timeline.bed?.volume ?? 0.1;
+            const edge = interpolate(f, [0, 20, durationInFrames - 30, durationInFrames], [0, 1, 1, 0], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            });
+            return base * edge * (1 - 0.45 * loudnessAt(timeline.envelope, f, fps));
+          }}
+        />
       ) : null}
 
       {/* The infinite canvas */}

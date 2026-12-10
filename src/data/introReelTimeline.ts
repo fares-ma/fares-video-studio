@@ -9,6 +9,7 @@ export const introReelTimeline: ReelTimeline = {
   fps: 30,
   audio: "audio/intro_reel.mp3",
   envelope: introEnvelope,
+  bed: { src: "beds/bed_90bpm.wav", volume: 0.8 },
   scenes: [
     {
       id: "01-greeting",
@@ -166,7 +167,8 @@ export const introReelTimeline: ReelTimeline = {
       ],
       sfx: [
         { name: "whip_whoosh", offsetSec: -0.1, volume: 0.24 },
-        { name: "subtle_pop", offsetSec: 0.27, volume: 0.22 },
+        { name: "kick_soft", offsetSec: 0.11, volume: 0.35 },
+        { name: "snap", offsetSec: 0.27, volume: 0.22 },
       ],
     },
     {
@@ -416,6 +418,7 @@ export const introReelTimeline: ReelTimeline = {
       ],
       sfx: [
         { name: "whip_whoosh", offsetSec: -0.15, volume: 0.2 },
+        { name: "snap", offsetSec: 0.0, volume: 0.2 },
         { name: "ui_click", offsetSec: 0.86, volume: 0.2 },
         { name: "subtle_pop", offsetSec: 1.72, volume: 0.2 },
       ],
