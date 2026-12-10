@@ -107,16 +107,18 @@ export const Emote: React.FC<EmoteProps> = ({ kind, t, fps, size }) => {
       break;
     }
     case "blush": {
-      const o = interpolate(t, [0, 8], [0, 0.85], { extrapolateRight: "clamp" });
+      // soft natural flush on the cheeks: below the lenses, above the beard
+      // (canvas: lens bottom ~y 443, beard edge ~y 478), blurred, no outlines
+      const o = interpolate(t, [0, 10], [0, 1], { extrapolateRight: "clamp" });
       body = (
-        <g opacity={o}>
-          {[290, 510].map((x) => (
-            <g key={x}>
-              <ellipse cx={x} cy={392} rx={44} ry={20} fill={BLUSH} opacity={0.55} />
-              {[-18, 0, 18].map((dx) => (
-                <line key={dx} x1={x + dx - 6} y1={402} x2={x + dx + 6} y2={382} stroke="#C2475A" strokeWidth={5} strokeLinecap="round" />
-              ))}
-            </g>
+        <g opacity={o * 0.5}>
+          <defs>
+            <filter id="blush-soft" x="-50%" y="-80%" width="200%" height="260%">
+              <feGaussianBlur stdDeviation={7} />
+            </filter>
+          </defs>
+          {[302, 498].map((x) => (
+            <ellipse key={x} cx={x} cy={462} rx={30} ry={11} fill={BLUSH} filter="url(#blush-soft)" />
           ))}
         </g>
       );
