@@ -1,13 +1,11 @@
-node_modules/
-.remotion/
+# engine scratch & packages (safe to delete, npm install brings node_modules back)
+engine/node_modules/
+engine/out/
+engine/tmp/
+engine/.remotion/
 *.log
 
-# scratch: safe to delete any time
-out/
-tmp/
-scratch/
-
-# big binaries we can regenerate or keep outside git
-episodes/*/recording.*
-episodes/*/publish/*.mp4
-episodes/*/publish/*.png
+# big binaries: kept on disk, outside git (keep your own backup of recordings!)
+1-episodes/*/recording.*
+1-episodes/*/publish/*.mp4
+1-episodes/*/publish/*.png
