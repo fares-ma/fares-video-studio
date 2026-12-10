@@ -13,7 +13,6 @@
     "prepare:texture": "node scripts/generate-texture.mjs",
     "render:intro": "remotion render IntroReel out/intro-reel-raw.mp4 && node scripts/finalize-audio.mjs out/intro-reel-raw.mp4 out/intro-reel.mp4",
     "audio:finalize": "node scripts/finalize-audio.mjs",
-    "render:pilot": "remotion render PilotReel out/pilot-reel.mp4",
     "still": "remotion still",
     "typecheck": "tsc --noEmit"
   },
