@@ -1,6 +1,7 @@
 # الحلقة 0 · مين أنا؟ (Intro Reel)
 
-- **الفيديو:** `out/intro-reel-v3.mp4` (66 ث، `1080×1920`، الصوت متظبط على −14 LUFS)
+- **الفيديو:** `out/intro-reel-v4.mp4` (68.7 ث، `1080×1920`، 30fps، الصوت متظبط على −14 LUFS)
+- **فولدر النشر:** `out/publish/00-intro-reel/` (الفيديو + الغلاف + الكابشنات جاهزة للنسخ)
 - **الغلاف:** `out/intro-cover.png` (`npx remotion still IntroCover out/intro-cover.png`)
 - **التايملاين:** `src/data/introReelTimeline.ts`
 
