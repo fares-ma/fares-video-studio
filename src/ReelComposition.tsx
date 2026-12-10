@@ -9,11 +9,22 @@ import {
   useVideoConfig,
 } from "remotion";
 import { BackgroundLayer } from "./components/BackgroundLayer";
+import { HookBanner } from "./components/HookBanner";
+import { TransitionOverlay } from "./components/TransitionOverlay";
 import { MascotTrack } from "./components/MascotTrack";
 import { SceneContent } from "./components/SceneContent";
 import { WorldDecor } from "./components/WorldDecor";
 import { loudnessAt } from "./engine/audio";
-import { cameraAt, computeStations, LEAD_FRAMES, sceneFrames } from "./engine/camera";
+import { autoSfx } from "./engine/autoSfx";
+import {
+  cameraAt,
+  computeStations,
+  COVER_TRANSITIONS,
+  impactAt,
+  LEAD_FRAMES,
+  sceneFrames,
+  TRANSITION_FRAMES,
+} from "./engine/camera";
 import { VIDEO_CONFIG } from "./tokens/theme";
 import type { ReelTimeline } from "./types/timeline";
 
@@ -31,6 +42,21 @@ export const ReelComposition: React.FC<ReelCompositionProps> = ({ timeline }) =>
 
   const stations = useMemo(() => computeStations(scenes), [scenes]);
   const cam = cameraAt(frame, scenes, stations, fps);
+  const autoHits = useMemo(() => autoSfx(timeline, fps), [timeline, fps]);
+
+  // punchline impact: shake + punch-in on everything, plus a short flash
+  const hit = impactAt(frame, scenes, fps);
+  const shake = hit > 0.01
+    ? `translate(${(Math.sin(frame * 2.7) * 26 * hit).toFixed(1)}px, ${(Math.cos(frame * 3.3) * 20 * hit).toFixed(1)}px) scale(${1 + 0.05 * hit})`
+    : undefined;
+
+  // cover transition (ink / paper) of the scene the camera is on
+  const camScene = scenes[cam.index];
+  let coverP = 0;
+  if (cam.index > 0 && COVER_TRANSITIONS.has(camScene.transition)) {
+    const t0 = sceneFrames(camScene, fps).start - LEAD_FRAMES;
+    coverP = (frame - t0) / TRANSITION_FRAMES[camScene.transition];
+  }
 
   // world -> screen: centre the camera's station, then zoom around frame centre
   const worldTransform = `translate(${W / 2}px, ${H / 2}px) scale(${cam.zoom}) translate(${-cam.x - W / 2}px, ${-cam.y - H / 2}px)`;
@@ -43,6 +69,7 @@ export const ReelComposition: React.FC<ReelCompositionProps> = ({ timeline }) =>
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
+      <AbsoluteFill style={{ transform: shake, transformOrigin: "50% 45%" }}>
       <BackgroundLayer cameraX={cam.x} cameraY={cam.y} zoom={cam.zoom} />
 
       {timeline.audio ? <Audio src={staticFile(timeline.audio)} volume={1} /> : null}
@@ -95,6 +122,19 @@ export const ReelComposition: React.FC<ReelCompositionProps> = ({ timeline }) =>
       </AbsoluteFill>
 
       <MascotTrack timeline={timeline} camera={cam} />
+      </AbsoluteFill>
+
+      {hit > 0.05 ? (
+        <AbsoluteFill style={{ backgroundColor: "#F2E6D8", opacity: Math.min(0.42, hit * 0.42) * (hit > 0.7 ? 1 : 0.5), mixBlendMode: "screen" }} />
+      ) : null}
+      <TransitionOverlay kind={camScene.transition} p={coverP} />
+      {timeline.hookBanner ? <HookBanner {...timeline.hookBanner} /> : null}
+
+      {autoHits.map((h, i) => (
+        <Sequence key={`auto-sfx-${i}`} from={h.frame} durationInFrames={45}>
+          <Audio src={staticFile(`sfx/${h.name}.wav`)} volume={h.volume} />
+        </Sequence>
+      ))}
 
       {/* Synced SFX (no background music) */}
       {scenes.flatMap((scene) => {

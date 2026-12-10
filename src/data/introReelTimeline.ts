@@ -10,6 +10,7 @@ export const introReelTimeline: ReelTimeline = {
   audio: "audio/intro_reel.mp3",
   envelope: introEnvelope,
   bed: { src: "beds/bed_90bpm.wav", volume: 0.8 },
+  hookBanner: { text: "قبل الجيش بـ 5 أسابيع… مين أنا؟", highlight: "5 أسابيع", untilSec: 2.2 },
   scenes: [
     {
       id: "01-greeting",
@@ -178,9 +179,9 @@ export const introReelTimeline: ReelTimeline = {
       ],
       sfx: [
         { name: "whip_whoosh", offsetSec: -0.1, volume: 0.24 },
-        { name: "kick_soft", offsetSec: 0.11, volume: 0.35 },
         { name: "snap", offsetSec: 0.27, volume: 0.22 },
       ],
+      impacts: [{ atSec: 0.11, strength: 1 }],
     },
     {
       id: "05-military-reveal",
@@ -209,15 +210,14 @@ export const introReelTimeline: ReelTimeline = {
       sfx: [
         { name: "whip_whoosh", offsetSec: -0.15, volume: 0.2 },
         { name: "ui_click", offsetSec: 0.4, volume: 0.18 },
-        { name: "subtle_pop", offsetSec: 2.38, volume: 0.22 },
       ],
+      impacts: [{ atSec: 2.38, strength: 0.55 }],
     },
     {
       id: "06a-daily-content",
       startSec: 29.25,
       endSec: 33.1,
-      transition: "spatialPan",
-      panFrom: { x: -1, y: 0.5 },
+      transition: "paperTear",
       headline: [
         { text: "أعمل", atSec: 1.49 },
         { text: "محتوى", atSec: 1.87 },
@@ -232,7 +232,6 @@ export const introReelTimeline: ReelTimeline = {
         { kind: "sparkle", x: 880, y: 250, scale: 0.9, color: "cream", delayFrames: 20 },
       ],
       sfx: [
-        { name: "soft_whoosh", offsetSec: -0.15, volume: 0.2 },
         { name: "paper_rustle", offsetSec: 1.5, volume: 0.16 },
         { name: "subtle_pop", offsetSec: 3.05, volume: 0.2 },
       ],
@@ -267,8 +266,7 @@ export const introReelTimeline: ReelTimeline = {
       id: "07a-new-content",
       startSec: 38.4,
       endSec: 42.6,
-      transition: "spatialPan",
-      panFrom: { x: 0.4, y: 1 },
+      transition: "inkWipe",
       headline: [
         { text: "محتوى", atSec: 0.34 },
         { text: "غريب", highlight: true, atSec: 0.7 },
@@ -285,7 +283,6 @@ export const introReelTimeline: ReelTimeline = {
         { kind: "sparkle", x: 880, y: 250, scale: 0.9, color: "cream", delayFrames: 70 },
       ],
       sfx: [
-        { name: "soft_whoosh", offsetSec: -0.15, volume: 0.2 },
         { name: "subtle_pop", offsetSec: 0.7, volume: 0.18 },
         { name: "chime_soft", offsetSec: 2.2, volume: 0.16 },
       ],
@@ -322,7 +319,7 @@ export const introReelTimeline: ReelTimeline = {
       id: "08a-share-logs",
       startSec: 48.25,
       endSec: 51.3,
-      transition: "whipZoom",
+      transition: "paperTear",
       headline: [
         { text: "هشارك", atSec: 0.43 },
         { text: "يومياتي", highlight: true, atSec: 0.93 },
@@ -348,7 +345,6 @@ export const introReelTimeline: ReelTimeline = {
         { offsetSec: 1.95, pose: "34_calm_neutral_smile", react: "nod", hands: [{ id: "thumbs_up_R_11", motion: "pop" }] },
       ],
       sfx: [
-        { name: "whip_whoosh", offsetSec: -0.15, volume: 0.2 },
         { name: "paper_rustle", offsetSec: 0.45, volume: 0.15 },
         { name: "paper_rustle", offsetSec: 0.79, volume: 0.13 },
         { name: "paper_rustle", offsetSec: 1.13, volume: 0.13 },
@@ -379,6 +375,7 @@ export const introReelTimeline: ReelTimeline = {
     },
     {
       id: "09-comedy-punchline",
+      impacts: [{ atSec: 1.68, strength: 0.8 }],
       startSec: 54.6,
       endSec: 57.65,
       transition: "whipZoom",
@@ -469,6 +466,29 @@ export const introReelTimeline: ReelTimeline = {
       poses: [{ offsetSec: 0.0, pose: "34_calm_neutral_smile", hands: [{ id: "wave_R_08", motion: "wave" }] }],
       doodles: [{ kind: "sparkle", x: 880, y: 250, scale: 0.9, color: "cream", delayFrames: 8 }],
       sfx: [{ name: "soft_whoosh", offsetSec: -0.1, volume: 0.16 }],
+    },
+    {
+      // closing card after the voice ends (bed only)
+      id: "12-follow",
+      startSec: 66.45,
+      endSec: 68.7,
+      transition: "whipZoom",
+      layout: "card",
+      mascotSide: "right",
+      headline: [
+        { text: "اليوميات", atSec: 0.05 },
+        { text: "لسه بادية", highlight: true, atSec: 0.3 },
+      ],
+      endCard: { cta: "تابعني", note: "عشان ما يفوتكش اللي جاي" },
+      poses: [
+        { offsetSec: 0.0, pose: "34_calm_neutral_smile", talk: false, hands: [{ id: "wave_R_08", motion: "wave" }] },
+        { offsetSec: 1.1, pose: "23_laughing_eyes_closed", react: "jump", emote: "hearts" },
+      ],
+      sfx: [
+        { name: "whip_whoosh", offsetSec: -0.15, volume: 0.18 },
+        { name: "ui_click", offsetSec: 1.0, volume: 0.24 },
+        { name: "chime_soft", offsetSec: 1.08, volume: 0.16 },
+      ],
     },
   ],
 };

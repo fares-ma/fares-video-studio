@@ -5,7 +5,11 @@ export type TransitionType =
   | "spatialPan"
   | "whipZoom"
   | "focusPull"
-  | "fullScreenTypo";
+  | "fullScreenTypo"
+  /** ink blot floods the frame, the camera cuts underneath, the blot opens up */
+  | "inkWipe"
+  /** a cream paper sheet slides over and tears away to reveal the next beat */
+  | "paperTear";
 
 export type SfxName =
   | "soft_whoosh"
@@ -16,7 +20,14 @@ export type SfxName =
   | "chime_soft"
   | "kick_soft"
   | "snap"
-  | "riser_short";
+  | "riser_short"
+  | "boing"
+  | "ding"
+  | "blip"
+  | "swish"
+  | "drip"
+  | "tear"
+  | "impact";
 
 export interface WordToken {
   text: string;
@@ -226,6 +237,10 @@ export interface SceneSpec {
   ornamentRevealSec?: number;
   /** Headline font override for this scene */
   headlineFont?: "calligraphy";
+  /** Punchline hits: camera shake + flash (+ an "impact" SFX added automatically) */
+  impacts?: { atSec: number; strength?: number }[];
+  /** Turns this beat into the closing "follow me" card */
+  endCard?: { cta: string; note?: string };
 }
 
 export interface AudioEnvelope {
@@ -242,5 +257,9 @@ export interface ReelTimeline {
   envelope?: AudioEnvelope;
   /** Optional rhythmic bed (kick/shaker loop) under the voice, staticFile path */
   bed?: { src: string; volume?: number };
+  /** Hook banner over the first seconds (screen space, above everything) */
+  hookBanner?: { text: string; highlight?: string; untilSec: number };
+  /** Turn off the automatic reaction / emote / hand / transition SFX */
+  autoSfx?: boolean;
   scenes: SceneSpec[];
 }

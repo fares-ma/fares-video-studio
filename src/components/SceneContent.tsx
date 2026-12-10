@@ -5,6 +5,7 @@ import { FONTS } from "../tokens/fonts";
 import { SAFE_ZONES, VIDEO_CONFIG } from "../tokens/theme";
 import type { SceneSpec } from "../types/timeline";
 import { DoodlesLayer } from "./DoodlesLayer";
+import { FollowCard } from "./FollowCard";
 import { KineticTitle } from "./KineticTitle";
 import { SalawatOrnament } from "./SalawatOrnament";
 import { TechUICard } from "./TechUICard";
@@ -127,6 +128,7 @@ export const SceneContent: React.FC<SceneContentProps> = ({ scene, x, y, recedeF
           fontFamily={calligraphy ? FONTS.calligraphy : undefined}
         />
         {scene.uiCard ? <TechUICard card={scene.uiCard} sceneStartFrame={start} /> : null}
+        {scene.endCard ? <FollowCard cta={scene.endCard.cta} note={scene.endCard.note} sceneStartFrame={start} /> : null}
       </div>
     </div>
   );

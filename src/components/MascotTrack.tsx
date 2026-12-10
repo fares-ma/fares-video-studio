@@ -108,16 +108,32 @@ export const MascotTrack: React.FC<{ timeline: ReelTimeline; camera: CameraState
 
   if (top > 1920) return null;
 
+  // Look at the card: in card beats the head turns toward the card whenever
+  // something lands on it (card entry, each item, the snap), and rests half-turned.
+  let look = 0;
+  if (sceneLayout(scene) === "card" && !target.out) {
+    const card = scene.uiCard;
+    const beats = [10];
+    if (card && (card.kind === "list" || card.kind === "scatter")) beats.push(...(card.itemsAtSec ?? []).map((s) => s * fps));
+    if (card && card.kind === "scatter") beats.push(card.snapAtSec * fps);
+    const lf = frame - start;
+    const peak = Math.max(0, ...beats.map((b) => Math.exp(-(((lf - b - 4) / 16) ** 2))));
+    const settle = interpolate(lf, [0, 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    look = settle * Math.min(1, 0.35 + 0.65 * peak);
+  }
+  const toward = p.centerX < 540 ? 1 : -1;
+
   return (
     <MascotRig
       cues={cues}
       cueStartFrame={cueStart}
       loudness={loud}
       autoBlink={scene.autoBlink ?? true}
-      centerX={p.centerX + parallaxX}
+      centerX={p.centerX + parallaxX + toward * 22 * look}
       top={top + parallaxY}
       size={size}
-      rotateDeg={p.rotate}
+      rotateDeg={p.rotate + toward * 3 * look}
+      turnDeg={toward * 16 * look}
       blur={camera.blur * 0.5}
     />
   );

@@ -161,6 +161,71 @@ def riser_short():
     return fade(norm(s + tone, -4), 10)
 
 
+# ------------------------------------------------- cartoon set (auto SFX)
+def boing():
+    """Jump: a sprung pitch wobble."""
+    tt = t(0.42)
+    f = 170 + 140 * np.exp(-tt * 6) * (1 + 0.35 * np.sin(2 * np.pi * 15 * tt) * np.exp(-tt * 7))
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * env_ad(len(tt), 0.004, 0.2, 3)
+    x += 0.3 * np.sin(2 * np.pi * np.cumsum(2 * f) / SR) * env_ad(len(tt), 0.004, 0.12, 3)
+    return fade(norm(lp(x, 4000), -4))
+
+
+def ding():
+    """Idea bulb: short bright bell."""
+    tt = t(0.7)
+    f0 = 1760.0
+    x = np.zeros_like(tt)
+    for ratio, amp, dec in [(1, 1, 0.35), (2.0, 0.3, 0.18), (3.0, 0.12, 0.1)]:
+        x += amp * np.sin(2 * np.pi * f0 * ratio * tt) * env_ad(len(tt), 0.002, dec, 3)
+    return fade(norm(x, -7), 20)
+
+
+def blip():
+    """Emote pop-up: rising cartoon blip."""
+    tt = t(0.12)
+    f = 600 + 900 * (tt / 0.12) ** 0.6
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * env_ad(len(tt), 0.002, 0.05, 3)
+    return fade(norm(x, -6))
+
+
+def swish():
+    """Hand gesture: tiny quick air swish."""
+    s = sweep_noise(0.2, 1200, 4500, q=1.5, shape=lambda u: np.sin(np.pi * u) ** 2)
+    return fade(norm(s, -6))
+
+
+def drip():
+    """Sweat drop."""
+    tt = t(0.16)
+    f = 900 + 1400 * (tt / 0.16) ** 1.5
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * env_ad(len(tt), 0.001, 0.04, 4)
+    return fade(norm(x, -7))
+
+
+def tear():
+    """Paper tear: crackly noise band, getting brighter."""
+    n = int(0.38 * SR)
+    x = np.zeros(n)
+    pos = 0
+    while pos < n - 200:
+        ln = int(rng.uniform(0.002, 0.012) * SR)
+        g = bp(rng.standard_normal(ln), 900 + 3000 * pos / n, 6000) * rng.uniform(0.4, 1)
+        x[pos : pos + ln] += g[: n - pos]
+        pos += int(ln * rng.uniform(0.6, 1.1))
+    x *= np.sin(np.pi * np.linspace(0, 1, n) ** 0.7)
+    return fade(norm(x, -5))
+
+
+def impact():
+    """Punchline hit: soft low thump + short air burst."""
+    tt = t(0.5)
+    f = 38 + 120 * np.exp(-tt * 25)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * env_ad(len(tt), 0.001, 0.3, 3)
+    x += lp(rng.standard_normal(len(tt)), 2500) * env_ad(len(tt), 0.0005, 0.05) * 0.35
+    return fade(norm(x, -2))
+
+
 # ------------------------------------------------------------------ bed
 def bed(bpm=90, bars=8):
     """Kick / rim / shaker groove, no pitch content, swung 16ths, -12 dB peak."""
@@ -200,7 +265,13 @@ def main():
         ("kick_soft", kick_soft), ("snap", snap), ("riser_short", riser_short),
     ]:
         save(sfx / f"{name}.wav", fn())
+    # the bed must come right after the original set: it draws from the same seeded rng
     save(ROOT / "public" / "beds" / "bed_90bpm.wav", bed())
+    for name, fn in [
+        ("boing", boing), ("ding", ding), ("blip", blip), ("swish", swish), ("drip", drip),
+        ("tear", tear), ("impact", impact),
+    ]:
+        save(sfx / f"{name}.wav", fn())
     print("SFX + bed written to public/sfx and public/beds")
 
 

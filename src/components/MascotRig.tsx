@@ -25,6 +25,8 @@ interface MascotRigProps {
   top: number;
   size: number;
   rotateDeg?: number;
+  /** 3D head turn (rotateY), + looks to the viewer's right */
+  turnDeg?: number;
   blur?: number;
   opacity?: number;
 }
@@ -137,6 +139,7 @@ export const MascotRig: React.FC<MascotRigProps> = ({
   top,
   size,
   rotateDeg = 0,
+  turnDeg = 0,
   blur = 0,
   opacity = 1,
 }) => {
@@ -191,7 +194,7 @@ export const MascotRig: React.FC<MascotRigProps> = ({
         top,
         width: size,
         height: size,
-        transform: `translate(${r.x * k}px, ${(floatY + bobY + swapLift + r.y) * k}px) rotate(${floatRot + rotateDeg + r.rot}deg) scale(${swapScale * r.sx}, ${swapScale * bobScaleY * r.sy})`,
+        transform: `perspective(1800px) rotateY(${turnDeg}deg) translate(${r.x * k}px, ${(floatY + bobY + swapLift + r.y) * k}px) rotate(${floatRot + rotateDeg + r.rot}deg) scale(${swapScale * r.sx}, ${swapScale * bobScaleY * r.sy})`,
         transformOrigin: "50% 75%",
         filter: blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : undefined,
         opacity,

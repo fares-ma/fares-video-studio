@@ -26,7 +26,12 @@ export const TRANSITION_FRAMES: Record<TransitionType, number> = {
   whipZoom: 13,
   focusPull: 14,
   fullScreenTypo: 10,
+  inkWipe: 18,
+  paperTear: 20,
 };
+
+/** Transitions that hide a hard camera cut under a full-frame overlay */
+export const COVER_TRANSITIONS: ReadonlySet<TransitionType> = new Set(["inkWipe", "paperTear"]);
 
 export function sceneLayout(scene: SceneSpec): SceneLayout {
   if (scene.layout) return scene.layout;
@@ -54,7 +59,7 @@ export function computeStations(scenes: SceneSpec[]): Station[] {
       const pf = s.panFrom ?? { x: 1, y: 1 };
       const m = Math.max(Math.abs(pf.x), Math.abs(pf.y), 1e-6);
       dir = { x: pf.x / m, y: pf.y / m };
-    } else if (s.transition === "whipZoom" || s.transition === "fullScreenTypo") {
+    } else if (s.transition === "whipZoom" || s.transition === "fullScreenTypo" || COVER_TRANSITIONS.has(s.transition)) {
       dir = WHIP_DIRS[whipIdx++ % WHIP_DIRS.length];
     }
     // focusPull keeps the same station (depth change only)
@@ -104,7 +109,9 @@ export function cameraAt(
   const from = stations[Math.max(0, index - 1)];
   const dur = TRANSITION_FRAMES[scene.transition];
   const t0 = start - LEAD_FRAMES;
-  const p = index === 0 ? 1 : interpolate(frame, [t0, t0 + dur], [0, 1], {
+  const cover = COVER_TRANSITIONS.has(scene.transition);
+  // covered transitions cut at the midpoint, while the overlay hides the frame
+  const p = index === 0 ? 1 : cover ? (frame >= t0 + dur / 2 ? 1 : 0) : interpolate(frame, [t0, t0 + dur], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -123,6 +130,13 @@ export function cameraAt(
     } else if (scene.transition === "fullScreenTypo") {
       zoom = interpolate(e, [0, 1], [0.7, 1]);
       blur = 5 * arc;
+    } else if (cover) {
+      // small settle after the reveal
+      zoom = interpolate(frame, [t0 + dur / 2, t0 + dur + 6], [1.06, 1], {
+        easing: Easing.out(Easing.cubic),
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      });
     }
   }
 
@@ -136,7 +150,7 @@ export function cameraAt(
 
   const dx = to.x - from.x;
   const dy = to.y - from.y;
-  const speed = index === 0 ? 0 : arc;
+  const speed = index === 0 || cover ? 0 : arc;
 
   return {
     x: from.x + dx * e + driftX,
@@ -147,4 +161,17 @@ export function cameraAt(
     vy: Math.sign(dy) * speed * Math.min(1, Math.abs(dy) / H),
     index,
   };
+}
+
+/** Punchline impact 0..1 at this frame (sharp attack, quick decay) */
+export function impactAt(frame: number, scenes: SceneSpec[], fps: number): number {
+  let k = 0;
+  for (const scene of scenes) {
+    const { start } = sceneFrames(scene, fps);
+    for (const im of scene.impacts ?? []) {
+      const d = frame - (start + Math.round(im.atSec * fps));
+      if (d >= 0 && d < 24) k = Math.max(k, (im.strength ?? 1) * Math.exp(-d / 5));
+    }
+  }
+  return k;
 }
