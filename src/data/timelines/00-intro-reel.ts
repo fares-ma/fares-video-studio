@@ -1,14 +1,14 @@
-import type { ReelTimeline } from "../types/timeline";
-import introEnvelope from "./envelopes/intro_reel.json";
+import type { ReelTimeline } from "../../types/timeline";
+import envelope from "../envelopes/00-intro-reel.json";
 
 /**
- * Intro reel — word-synced from tmp/intro_reel_words.json (faster-whisper).
+ * Episode 00 · intro reel — word-synced from episodes/00-intro-reel/words.txt (faster-whisper).
  * Every `atSec` is the spoken time of that word relative to the scene start.
  */
 export const introReelTimeline: ReelTimeline = {
   fps: 30,
-  audio: "audio/intro_reel.mp3",
-  envelope: introEnvelope,
+  audio: "audio/00-intro-reel.mp3",
+  envelope,
   bed: { src: "beds/bed_90bpm.wav", volume: 0.8 },
   hookBanner: { text: "قبل الجيش بـ 5 أسابيع… مين أنا؟", highlight: "5 أسابيع", untilSec: 2.2 },
   scenes: [
@@ -402,7 +402,7 @@ export const introReelTimeline: ReelTimeline = {
     {
       id: "10a-salawat",
       // a calm beat: the master holds 0.4 s before and 2 s after the line
-      // (process-audio --hold 59.04:0.4 --hold 59.65:2.0)
+      // (holds in episodes/00-intro-reel/audio.json)
       startSec: 57.65,
       endSec: 61.9,
       transition: "focusPull",

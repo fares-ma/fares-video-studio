@@ -6,10 +6,11 @@ Hugging Face cache, so nothing is downloaded. Word timestamps feed the storyboar
 (each on-screen word pops exactly when it is spoken).
 
 Usage:
-  python scripts/transcribe.py public/audio/<slug>.mp3 [--prompt "terms..."] [--model large-v3-turbo]
-Output:
-  tmp/<slug>_words.json      [{ "text", "start", "end", "prob" }, ...]
-  tmp/<slug>_transcript.md   readable lines with timestamps for the storyboard
+  python scripts/transcribe.py <slug> [--prompt "terms..."] [--model large-v3-turbo]
+Reads public/audio/<slug>.mp3 (the master, so times match the reel). Writes to episodes/<slug>/:
+  words.json      [{ "text", "start", "end", "prob" }, ...]
+  words.txt       word@seconds, one line, handy for writing the timeline
+  transcript.md   readable lines with timestamps for the storyboard
 """
 import argparse
 import glob
@@ -66,16 +67,19 @@ def decode_16k(path: str) -> np.ndarray:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("audio")
+    ap.add_argument("slug", help="episode slug (or a path to an audio file)")
     ap.add_argument("--model", default="large-v3-turbo")
     ap.add_argument("--prompt", default="")
     ap.add_argument("--language", default="ar")
     ap.add_argument("--device", default="cpu", choices=["cpu", "auto"])
     a = ap.parse_args()
 
+    root = Path(__file__).resolve().parent.parent
+    audio = a.slug if Path(a.slug).suffix else str(root / "public" / "audio" / f"{a.slug}.mp3")
+    slug = Path(audio).stem
     model = load(a.model, a.device)
     segments, info = model.transcribe(
-        decode_16k(a.audio),
+        decode_16k(audio),
         language=a.language,
         word_timestamps=True,
         vad_filter=False,
@@ -89,15 +93,15 @@ def main() -> None:
         for w in seg.words or []:
             words.append({"text": w.word.strip(), "start": round(w.start, 3), "end": round(w.end, 3), "prob": round(w.probability, 3)})
 
-    slug = Path(a.audio).stem
-    tmp = Path(__file__).resolve().parent.parent / "tmp"
-    tmp.mkdir(exist_ok=True)
-    (tmp / f"{slug}_words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1), "utf8")
-    (tmp / f"{slug}_transcript.md").write_text(
+    ep = root / "episodes" / slug
+    ep.mkdir(parents=True, exist_ok=True)
+    (ep / "words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1), "utf8")
+    (ep / "words.txt").write_text(" ".join(f"{w['text']}@{w['start']:.2f}" for w in words) + "\n", "utf8")
+    (ep / "transcript.md").write_text(
         f"# Transcript — {slug}\n\n(duration {info.duration:.2f}s, language {info.language})\n\n" + "\n\n".join(lines) + "\n",
         "utf8",
     )
-    print(f"{len(words)} words -> tmp/{slug}_words.json, tmp/{slug}_transcript.md")
+    print(f"{len(words)} words -> episodes/{slug}/words.json, words.txt, transcript.md")
 
 
 if __name__ == "__main__":

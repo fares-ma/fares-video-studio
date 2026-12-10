@@ -1,7 +1,8 @@
 // Voice loudness per video frame -> src/data/envelopes/<slug>.json
 // Drives the mascot lip-flap and the PNGtuber head bob.
 //
-// Usage: node scripts/audio-envelope.mjs public/audio/intro_reel.mp3 [--fps 30]
+// Usage: node scripts/audio-envelope.mjs <slug | path/to/audio> [--fps 30]
+//        (a slug reads public/audio/<slug>.mp3)
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -19,10 +20,11 @@ function ffmpegBin() {
 }
 
 const args = process.argv.slice(2);
-const input = args.find((a) => !a.startsWith("--"));
+const arg = args.find((a) => !a.startsWith("--"));
+const input = arg && !path.extname(arg) ? path.resolve("public/audio", `${arg}.mp3`) : arg;
 const fps = Number(args[args.indexOf("--fps") + 1]) || 30;
 if (!input) {
-  console.error("Usage: node scripts/audio-envelope.mjs <audio> [--fps 30]");
+  console.error("Usage: node scripts/audio-envelope.mjs <slug | audio> [--fps 30]");
   process.exit(1);
 }
 

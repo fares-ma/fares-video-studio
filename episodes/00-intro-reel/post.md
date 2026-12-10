@@ -1,9 +1,9 @@
-# الحلقة 0 · مين أنا؟ (Intro Reel)
+# الحلقة 0 · مين أنا؟
 
-- **الفيديو:** `out/intro-reel-v4.mp4` (68.7 ث، `1080×1920`، 30fps، الصوت متظبط على −14 LUFS)
-- **فولدر النشر:** `out/publish/00-intro-reel/` (الفيديو + الغلاف + الكابشنات جاهزة للنسخ)
-- **الغلاف:** `out/intro-cover.png` (`npx remotion still IntroCover out/intro-cover.png`)
-- **التايملاين:** `src/data/introReelTimeline.ts`
+- **التايملاين:** `src/data/timelines/00-intro-reel.ts`
+- **الفيديو والغلاف والكابشنات:** `publish/` (بيطلعوا بـ `npm run render -- 00-intro-reel`)
+- **المدة:** 68.7 ث · `1080×1920` · 30fps · −14 LUFS
+- **الحالة:** جاهز للنشر (2026-12-10)
 
 ## الكابشن: TikTok
 
@@ -26,9 +26,13 @@
 
 #يوميات_مبرمج #حاسبات_ومعلومات #برمجة #ذكاء_اصطناعي #خريج_جديد #مصر #تعلم #تقنية #programming #devlife
 
+## الكومنت المثبّت
+
+الحلقة الجاية: أول حاجة هذاكرها 👀
+
 ## ملاحظات النشر
 
 - **التوقيت المقترح:** 8–10 مساءً بتوقيت القاهرة.
-- **أول كومنت مثبّت:** "الحلقة الجاية: أول حاجة هذاكرها 👀"
-- **TikTok:** اختار الغلاف من `intro-cover.png` (Upload cover).
-- **Instagram:** الغلاف نفسه. العنوان والوش جوه منطقة قص 4:5 / 3:4.
+- **TikTok:** Upload cover → `publish/cover.png`.
+- **Instagram:** Edit cover → Add from camera roll → `publish/cover.png`. العنوان والوش جوه منطقة قص 4:5 / 3:4.
+- بعد النشر ثبّت الكومنت على طول.

@@ -1,7 +1,8 @@
 # دليل الهوية والإنتاج: ريلز فارس التقنية
 
 > **المرجع الوحيد المعتمد** (آخر تحديث 2026-12-10). الوثيقتان السابقتان محفوظتان في `docs/archive/` للرجوع إليهما فقط.
-> تحليل فيديو Ramy المرجعي موجود في `docs/reference-style-analysis.md`.
+> تحليل فيديو Ramy المرجعي موجود في `docs/reference/reference-style-analysis.md`، وصورة الفكرة الأصلية `docs/reference/reel-concept-9x16.jpg`.
+> **تنظيم الفولدرات وخطوات كل حلقة:** [`README.md`](../README.md).
 
 ---
 
@@ -36,7 +37,7 @@
 
 ## 3. الخطوط (`src/tokens/fonts.ts`)
 
-- **العناوين:** `FONTS.display` / `FONTS.displayWeight` = **Readex Pro 700**. فارس اختاره نهائياً بعد شيت المقارنة (`out/font-compare.png`).
+- **العناوين:** `FONTS.display` / `FONTS.displayWeight` = **Readex Pro 700**. فارس اختاره نهائياً بعد مقارنة 8 خطوط (Lalezar · Aref Ruqaa · Baloo Bhaijaan 2 · Rakkas · Marhey · Lemonada · Changa).
   - ملاحظة: Aref Ruqaa ما بيمدّش الكشيدة، فلو اخترناه نخلي الكشيدة لخط تاني أو نلغيها.
 - **الشرح والـ UI:** IBM Plex Sans Arabic (500/600).
 - **الإنجليزي والكود:** JetBrains Mono (`mono: true` في الكلمة).
@@ -83,7 +84,7 @@
 
 ## 7. الشخصية (`MascotTrack` + `MascotRig`)
 
-- **40 وضعية** في `public/poses/` (800×800 RGBA). الراس متثبّت: التاج عند `(400, 140)` وعرض التاج 330px. **مصدرها** `scripts/extract-poses.py` (راجع §10):
+- **40 وضعية** في `public/poses/` (800×800 RGBA). الراس متثبّت: التاج عند `(400, 140)` وعرض التاج 330px. **مصدرها** `scripts/extract-poses.py`، وبيقرا من `brand/` (الشيتات `reference-sheets/`، والوضعيات الأصلية `kit-poses/`، والتعديلات اليدوية `poses-edited/`):
   - الألوان والحدود بتتاخد من الشيتات الأصلية، فالدقن والودان كاملة. الوشوش 17–20 بتتقص من الشيت مباشرة، لأن ملفات الكيت بتاعتها مقصوصة من تحت.
   - الإيدين متسابة مفتوحة عند الرسغ. الكف بيتقفل بـ watershed عند أضيق نقطة بين خطّي الرسغ.
   - في `WRIST_CUTS` قص يدوي عند الرسغ بخط حبر للوضعيات 03 / 10 / 15 / 25. أما 13 و 28 فالدراع بيختفي تدريجياً (`"fade"`)، لأن الوش مرسوم وراه.
@@ -109,10 +110,10 @@
 **ماستر الصوت** (`scripts/process-audio.py`):
 HPF 85Hz → EQ مضبوط على طيف الكلام القياسي (−2dB@290 · −3dB@560 · **+5.5dB@2kHz** · +1dB@3.4k · +2dB shelf@9k) → De-esser → Expander للفراغات → كومبريسور 3:1 soft-knee → قص الوقفات (أكتر من 0.36s) → **−14 LUFS** → Limiter عند −1.5 dBTP.
 - مفيش spectral denoise ولا tanh، لأن الأوضة هادية أصلاً (الضوضاء عند −65dB) والاتنين كانوا بيضيفوا تشويه.
-- `--reuse-cuts tmp/<slug>_segments.json` بيعيد المعالجة بنفس نقط القص، فتوقيتات التايملاين ما تتغيرش.
-- `--hold OUT_SEC:SECONDS` (ممكن يتكرر) بيضيف وقفة مقصودة عشان لحظة تاخد وقتها. في الفيديو التعريفي: `--hold 59.04:0.4 --hold 59.65:2.0` حوالين الصلاة على النبي. كل التوقيتات اللي بعد الوقفة بتتزق بمدتها.
+- `episodes/<slug>/cuts.json` (خريطة القص): لو موجودة، بيتعاد استخدامها لوحدها، فتوقيتات التايملاين ما تتغيرش. أما `--new-cuts` فبيعيد اكتشاف الوقفات.
+- **وقفات مقصودة** عشان لحظة تاخد وقتها: `episodes/<slug>/audio.json` → `{"holds": ["OUT_SEC:SECONDS"]}`، أو `--hold` من سطر الأوامر. في الفيديو التعريفي: `59.04:0.4` و `59.65:2.0` حوالين الصلاة على النبي. كل التوقيتات اللي بعد الوقفة بتتزق بمدتها.
 
-**علو الصوت النهائي** (`scripts/finalize-audio.mjs`): بعد الرندر، loudnorm بمرحلتين (linear) بيوصّل الفيديو لـ **−14 LUFS / −1.5 dBTP** من غير ما يعيد ترميز الصورة. الفيديو اللي بيتنشر هو اللي من غير `-raw` في اسمه.
+**علو الصوت النهائي** (`scripts/finalize-audio.mjs`): بعد الرندر، loudnorm بمرحلتين (linear) بيوصّل الفيديو لـ **−14 LUFS / −1.5 dBTP** من غير ما يعيد ترميز الصورة. `npm run render` بيعمله لوحده، والفيديو اللي بيتنشر بيكون في `episodes/<slug>/publish/`.
 
 **الـ SFX** (`scripts/generate-sfx.py`، كلها متولّدة):
 
@@ -154,20 +155,16 @@ HPF 85Hz → EQ مضبوط على طيف الكلام القياسي (−2dB@290
 
 ## 10. خط الإنتاج لكل فيديو (SOP)
 
+الخطوات والأوامر بالتفصيل في [`README.md`](../README.md#حلقة-جديدة-خطوة-بخطوة). باختصار:
+
 ```powershell
-# 1) الصوت الخام في recordings/  ->  ماستر + قص الوقفات
-python scripts/process-audio.py recordings/<raw>.wav <slug>
-# 2) تفريغ بتوقيت كل كلمة (large-v3-turbo من الكاش المحلي، من غير نت)
-python scripts/transcribe.py public/audio/<slug>.mp3
-# 3) علو الصوت لكل فريم (حركة البُق)
-node scripts/audio-envelope.mjs public/audio/<slug>.mp3
-# 4) كتابة src/data/<slug>Timeline.ts من tmp/<slug>_words.txt + تسجيلها في Root.tsx
-# 5) معاينة سريعة
-npx remotion still <CompId> out/previews/x.jpg --frame=300 --scale=0.4
-# 6) الرندر النهائي + علو الصوت
-npx remotion render <CompId> out/<slug>-raw.mp4
-node scripts/finalize-audio.mjs out/<slug>-raw.mp4 out/<slug>.mp4
+npm run audio:process -- <slug>      # recording.wav -> ماستر + cuts.json
+npm run audio:transcribe -- <slug>   # words.txt + transcript.md
+npm run audio:envelope -- <slug>     # حركة البُق
+# الستوريبورد في post.md  ->  src/data/timelines/<slug>.ts  ->  src/episodes.ts
+npm run render -- <slug> --frames 30,300,900   # معاينة
+npm run render -- <slug>                       # فيديو + غلاف + كابشنات -> publish/
 ```
-بعد أي تعديل في الوضعيات: `python scripts/extract-poses.py` وبعده `python scripts/extract-hands.py`.
+بعد أي تعديل في `brand/`: `npm run prepare:poses` (الوضعيات وبعدها الإيدين).
 
 **تقسيم الشغل:** فارس بيبعت التسجيل. Claude بيعمل الماستر والتفريغ، ويكتب الـ Storyboard (الكلمات الانتقائية والوضعيات والكروت والانتقالات) للمراجعة، وبعد الموافقة بيكتب التايملاين ويرندر، ومعاه الكابشن والهاشتاجات والغلاف.

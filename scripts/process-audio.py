@@ -13,9 +13,15 @@ downward expander (clean gaps) -> RMS compressor (3:1, soft knee) ->
 pause tightening -> -14 LUFS (BS.1770) -> true-peak limiter (-1.5 dBTP).
 
 Usage:
-  python scripts/process-audio.py recordings/<raw>.wav <slug> [--reuse-cuts tmp/<slug>_segments.json] [--keep-silences] [--hold OUT_SEC:SECONDS ...]
-Outputs:
-  public/audio/<slug>.mp3, tmp/<slug>_16k.wav, tmp/<slug>_segments.json
+  python scripts/process-audio.py <slug> [--new-cuts] [--keep-silences] [--hold OUT_SEC:SECONDS ...]
+
+Reads   episodes/<slug>/recording.(wav|mp3|m4a|...)
+        episodes/<slug>/cuts.json    pause cuts of an earlier run; reused automatically so
+                                     the timeline keeps its timing (--new-cuts re-detects)
+        episodes/<slug>/audio.json   optional {"holds": ["59.04:0.4", ...]} (see --hold)
+Writes  public/audio/<slug>.mp3      the master the reel plays
+        episodes/<slug>/cuts.json    only when cuts are (re)detected
+        tmp/<slug>_master.wav        scratch
 """
 import argparse
 import glob
@@ -328,9 +334,9 @@ def segments_json(x_raw: np.ndarray, keep_spans, out_len: int) -> dict:
 # ---------------------------------------------------------------- main
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("input")
-    ap.add_argument("slug")
-    ap.add_argument("--reuse-cuts", help="segments JSON of an earlier run (keeps timing identical)")
+    ap.add_argument("slug", help="episode folder name, e.g. 01-first-study-day")
+    ap.add_argument("--input", help="override the recording path")
+    ap.add_argument("--new-cuts", action="store_true", help="re-detect pauses even if cuts.json exists (changes timing!)")
     ap.add_argument("--keep-silences", action="store_true")
     ap.add_argument("--lufs", type=float, default=-14.0)
     ap.add_argument(
@@ -340,7 +346,16 @@ def main() -> None:
     )
     a = ap.parse_args()
 
-    raw = load_any(a.input)
+    ep = ROOT / "episodes" / a.slug
+    rec = Path(a.input) if a.input else next(iter(sorted(ep.glob("recording.*"))), None)
+    if rec is None or not rec.exists():
+        raise SystemExit(f"No recording: put the raw voice at {ep / 'recording.wav'}")
+    cuts_file = ep / "cuts.json"
+    settings = json.loads((ep / "audio.json").read_text("utf8")) if (ep / "audio.json").exists() else {}
+    holds = a.hold or settings.get("holds", [])
+    reuse = cuts_file.exists() and not a.new_cuts and not a.keep_silences
+
+    raw = load_any(str(rec))
     raw_peak = 20 * np.log10(np.abs(raw).max() + 1e-12)
     # pre-gain so speech sits around -23 dBFS before dynamics
     win = int(0.02 * SR)
@@ -355,8 +370,9 @@ def main() -> None:
     target_len = None
     if a.keep_silences:
         cuts = []
-    elif a.reuse_cuts:
-        cuts, target_len = cuts_from_segments(Path(a.reuse_cuts), len(raw) / SR)
+    elif reuse:
+        cuts, target_len = cuts_from_segments(cuts_file, len(raw) / SR)
+        print(f"reusing {cuts_file.relative_to(ROOT)} (timing unchanged)")
     else:
         cuts = detect_cuts(x)
     y, keep = apply_cuts(x, cuts)
@@ -364,8 +380,9 @@ def main() -> None:
         n = int(round(target_len * SR))
         y = np.pad(y, (0, max(0, n - len(y))))[:n]
 
+    cut_len = len(y)
     # pauses inserted on purpose (room to breathe for a calm beat)
-    for spec in sorted(a.hold, key=lambda h: -float(h.split(":")[0])):
+    for spec in sorted(holds, key=lambda h: -float(h.split(":")[0])):
         at, dur = (float(v) for v in spec.split(":"))
         i = int(round(at * SR))
         y = np.concatenate([y[:i], np.zeros(int(round(dur * SR)), y.dtype), y[i:]])
@@ -386,13 +403,15 @@ def main() -> None:
     write_wav16(master, y, SR)
     mp3 = ROOT / "public/audio" / f"{slug}.mp3"
     subprocess.run([ffmpeg(), "-y", "-v", "error", "-i", str(master), "-c:a", "libmp3lame", "-b:a", "192k", str(mp3)], check=True)
-    subprocess.run([ffmpeg(), "-y", "-v", "error", "-i", str(master), "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", str(tmp / f"{slug}_16k.wav")], check=True)
-    if not a.reuse_cuts:
-        (tmp / f"{slug}_segments.json").write_text(json.dumps(segments_json(raw, keep, len(y)), indent=2), "utf8")
+    if not reuse and not a.keep_silences:
+        ep.mkdir(parents=True, exist_ok=True)
+        cuts_file.write_text(json.dumps(segments_json(raw, keep, cut_len), indent=2), "utf8")
+        print(f"cuts -> {cuts_file.relative_to(ROOT)}")
 
     print(
         f"raw {len(raw)/SR:.2f}s (peak {raw_peak:.1f} dBFS, speech {speech_db:.1f} dBFS) -> {len(y)/SR:.2f}s, "
-        f"{final_lufs:.1f} LUFS, peak {20*np.log10(np.abs(y).max()+1e-12):.1f} dBFS\n  {mp3}"
+        f"{final_lufs:.1f} LUFS, peak {20*np.log10(np.abs(y).max()+1e-12):.1f} dBFS"
+        + (f", holds {holds}" if holds else "") + f"\n  {mp3}"
     )
 
 

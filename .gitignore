@@ -1,8 +1,13 @@
 node_modules/
+.remotion/
+*.log
+
+# scratch: safe to delete any time
 out/
 tmp/
-.remotion/
 scratch/
-*.log
-recordings/
-*.wav.bak
+
+# big binaries we can regenerate or keep outside git
+episodes/*/recording.*
+episodes/*/publish/*.mp4
+episodes/*/publish/*.png

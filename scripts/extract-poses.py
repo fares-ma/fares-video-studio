@@ -1,7 +1,7 @@
 """
 Rebuild all 40 mascot poses as clean, complete, head-anchored PNGs.
 
-Why: the kit PNGs (AI_Reels_Brand_Kit_Complete/poses) were cropped too tightly:
+Why: the kit PNGs (brand/kit-poses) were cropped too tightly:
 hands, ears and face sides were cut with straight edges. The 5 reference sheets
 contain every pose complete, but a plain background removal on the sheets leaks
 into the palms (hands are drawn with open wrists). So we combine both:
@@ -11,13 +11,13 @@ into the palms (hands are drawn with open wrists). So we combine both:
      keep every drawing component that touches the kit pose -> restores the parts
      the old crop cut off.
   3. Alpha = union(kit alpha, sheet components); colours come from the kit image
-     where it exists (keeps the gold prop tints from assets/poses-edited), and
+     where it exists (keeps the gold prop tints from brand/poses-edited), and
      from the sheet elsewhere. Sheet edges get a soft alpha by un-mixing white.
   4. Every pose is placed on an 800x800 canvas with the head anchored at
      (x=400, top=HEAD_TOP) and the same head width, so swapping poses never jumps.
 
 Poses whose drawing was replaced by hand (no longer a crop of a sheet, e.g. the
-anatomy fixes 26/39) are normalised directly from assets/poses-edited.
+anatomy fixes 26/39) are normalised directly from brand/poses-edited.
 
 Usage:  python scripts/extract-poses.py [--debug]
 Output: public/poses/<id>.png  +  src/data/posesManifest.ts
@@ -33,9 +33,10 @@ from scipy.signal import fftconvolve
 from skimage.segmentation import watershed
 
 ROOT = Path(__file__).resolve().parent.parent
-KIT = ROOT / "AI_Reels_Brand_Kit_Complete"
-SHEETS = KIT / "reference_sheets"
-EDITED = ROOT / "assets" / "poses-edited"
+BRAND = ROOT / "brand"
+KIT_POSES = BRAND / "kit-poses"
+SHEETS = BRAND / "reference-sheets"
+EDITED = BRAND / "poses-edited"
 OUT = ROOT / "public" / "poses"
 TS_MANIFEST = ROOT / "src" / "data" / "posesManifest.ts"
 
@@ -75,7 +76,7 @@ WRIST_CUTS: dict[str, list[tuple[tuple[int, int], tuple[int, int]]]] = {
     "25_count_two": [((136, 703), (202, 707))],
 }
 
-MANIFEST = json.loads((KIT / "poses_manifest.json").read_text("utf8"))["poses"]
+MANIFEST = json.loads((BRAND / "poses_manifest.json").read_text("utf8"))["poses"]
 
 
 def sheet_path(index: int) -> Path:
@@ -259,7 +260,7 @@ def build_from_sheet(i: int, pid: str, sheets: dict) -> tuple[np.ndarray, Path, 
         sheets[sp] = (rgb, rgb.mean(axis=2) / 255.0, sheet_background(rgb))
     rgb, gray, bg = sheets[sp]
     edited = EDITED / f"{pid}.png"
-    src = edited if edited.exists() else KIT / "poses" / f"{pid}.png"
+    src = edited if edited.exists() else KIT_POSES / f"{pid}.png"
     kit = load_rgba(src)
     k = i % 8
     x, y, rmse = locate(gray, kit, (k % 4, k // 4))
@@ -304,7 +305,7 @@ def build_from_sheet(i: int, pid: str, sheets: dict) -> tuple[np.ndarray, Path, 
     s_rgb, alpha = soft_edges(reg_rgb, comp, fill)
     color = s_rgb
     if matched:
-        # kit colours keep the gold prop tints of assets/poses-edited
+        # kit colours keep the gold prop tints of brand/poses-edited
         use_kit = (kit_alpha > 0.5) & comp & ~fill
         color = np.where(use_kit[..., None], kit_rgb, s_rgb)
     # finish each sealed wrist with an ink line like the rest of the drawing

@@ -8,12 +8,11 @@
     "audio:process": "python scripts/process-audio.py",
     "audio:transcribe": "python scripts/transcribe.py",
     "audio:envelope": "node scripts/audio-envelope.mjs",
+    "audio:finalize": "node scripts/finalize-audio.mjs",
+    "render": "node scripts/render.mjs",
     "prepare:poses": "python scripts/extract-poses.py && python scripts/extract-hands.py",
     "prepare:sfx": "python scripts/generate-sfx.py",
     "prepare:texture": "node scripts/generate-texture.mjs",
-    "render:intro": "remotion render IntroReel out/intro-reel-raw.mp4 && node scripts/finalize-audio.mjs out/intro-reel-raw.mp4 out/intro-reel.mp4",
-    "audio:finalize": "node scripts/finalize-audio.mjs",
-    "still": "remotion still",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -23,7 +22,6 @@
     "@fontsource/readex-pro": "^5.3.1",
     "@remotion/captions": "4.0.549",
     "@remotion/cli": "4.0.549",
-    "@remotion/google-fonts": "4.0.549",
     "@remotion/install-whisper-cpp": "4.0.549",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

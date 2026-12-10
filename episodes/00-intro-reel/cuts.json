@@ -1,0 +1,306 @@
+{
+  "rawDurationSec": 80.965,
+  "outDurationSec": 64.012,
+  "trimmedSec": 16.953,
+  "noiseFloorDb": -49.83,
+  "speechMedianDb": -19.11,
+  "adaptiveThreshDb": -40,
+  "segments": [
+    {
+      "index": 1,
+      "rawStartSec": 0.72,
+      "rawEndSec": 1.4,
+      "outStartSec": 0.06,
+      "outEndSec": 0.74,
+      "durationSec": 0.68
+    },
+    {
+      "index": 2,
+      "rawStartSec": 1.8,
+      "rawEndSec": 2.86,
+      "outStartSec": 0.868,
+      "outEndSec": 1.928,
+      "durationSec": 1.06
+    },
+    {
+      "index": 3,
+      "rawStartSec": 3.44,
+      "rawEndSec": 5.42,
+      "outStartSec": 2.056,
+      "outEndSec": 4.036,
+      "durationSec": 1.98
+    },
+    {
+      "index": 4,
+      "rawStartSec": 6.26,
+      "rawEndSec": 6.92,
+      "outStartSec": 4.164,
+      "outEndSec": 4.824,
+      "durationSec": 0.66
+    },
+    {
+      "index": 5,
+      "rawStartSec": 7.16,
+      "rawEndSec": 9.2,
+      "outStartSec": 5.064,
+      "outEndSec": 7.104,
+      "durationSec": 2.04
+    },
+    {
+      "index": 6,
+      "rawStartSec": 9.9,
+      "rawEndSec": 10.32,
+      "outStartSec": 7.232,
+      "outEndSec": 7.652,
+      "durationSec": 0.42
+    },
+    {
+      "index": 7,
+      "rawStartSec": 11.16,
+      "rawEndSec": 11.96,
+      "outStartSec": 7.78,
+      "outEndSec": 8.58,
+      "durationSec": 0.8
+    },
+    {
+      "index": 8,
+      "rawStartSec": 12.66,
+      "rawEndSec": 13.86,
+      "outStartSec": 8.708,
+      "outEndSec": 9.908,
+      "durationSec": 1.2
+    },
+    {
+      "index": 9,
+      "rawStartSec": 14.9,
+      "rawEndSec": 16.84,
+      "outStartSec": 10.036,
+      "outEndSec": 11.976,
+      "durationSec": 1.94
+    },
+    {
+      "index": 10,
+      "rawStartSec": 17.52,
+      "rawEndSec": 28.16,
+      "outStartSec": 12.104,
+      "outEndSec": 22.744,
+      "durationSec": 10.64
+    },
+    {
+      "index": 11,
+      "rawStartSec": 28.9,
+      "rawEndSec": 29.54,
+      "outStartSec": 22.872,
+      "outEndSec": 23.512,
+      "durationSec": 0.64
+    },
+    {
+      "index": 12,
+      "rawStartSec": 30.5,
+      "rawEndSec": 31.16,
+      "outStartSec": 23.64,
+      "outEndSec": 24.3,
+      "durationSec": 0.66
+    },
+    {
+      "index": 13,
+      "rawStartSec": 31.46,
+      "rawEndSec": 32.4,
+      "outStartSec": 24.6,
+      "outEndSec": 25.54,
+      "durationSec": 0.94
+    },
+    {
+      "index": 14,
+      "rawStartSec": 33.1,
+      "rawEndSec": 36.26,
+      "outStartSec": 25.668,
+      "outEndSec": 28.828,
+      "durationSec": 3.16
+    },
+    {
+      "index": 15,
+      "rawStartSec": 36.8,
+      "rawEndSec": 37.12,
+      "outStartSec": 28.956,
+      "outEndSec": 29.276,
+      "durationSec": 0.32
+    },
+    {
+      "index": 16,
+      "rawStartSec": 38.22,
+      "rawEndSec": 40.02,
+      "outStartSec": 29.404,
+      "outEndSec": 31.204,
+      "durationSec": 1.8
+    },
+    {
+      "index": 17,
+      "rawStartSec": 40.28,
+      "rawEndSec": 41.24,
+      "outStartSec": 31.464,
+      "outEndSec": 32.424,
+      "durationSec": 0.96
+    },
+    {
+      "index": 18,
+      "rawStartSec": 41.76,
+      "rawEndSec": 42.76,
+      "outStartSec": 32.552,
+      "outEndSec": 33.552,
+      "durationSec": 1
+    },
+    {
+      "index": 19,
+      "rawStartSec": 43.24,
+      "rawEndSec": 46.16,
+      "outStartSec": 33.68,
+      "outEndSec": 36.6,
+      "durationSec": 2.92
+    },
+    {
+      "index": 20,
+      "rawStartSec": 46.82,
+      "rawEndSec": 48.54,
+      "outStartSec": 36.728,
+      "outEndSec": 38.448,
+      "durationSec": 1.72
+    },
+    {
+      "index": 21,
+      "rawStartSec": 49.14,
+      "rawEndSec": 50.08,
+      "outStartSec": 38.576,
+      "outEndSec": 39.516,
+      "durationSec": 0.94
+    },
+    {
+      "index": 22,
+      "rawStartSec": 50.42,
+      "rawEndSec": 51.5,
+      "outStartSec": 39.856,
+      "outEndSec": 40.936,
+      "durationSec": 1.08
+    },
+    {
+      "index": 23,
+      "rawStartSec": 51.76,
+      "rawEndSec": 53.26,
+      "outStartSec": 41.196,
+      "outEndSec": 42.696,
+      "durationSec": 1.5
+    },
+    {
+      "index": 24,
+      "rawStartSec": 53.62,
+      "rawEndSec": 55.82,
+      "outStartSec": 42.824,
+      "outEndSec": 45.024,
+      "durationSec": 2.2
+    },
+    {
+      "index": 25,
+      "rawStartSec": 56.28,
+      "rawEndSec": 58.84,
+      "outStartSec": 45.152,
+      "outEndSec": 47.712,
+      "durationSec": 2.56
+    },
+    {
+      "index": 26,
+      "rawStartSec": 59.42,
+      "rawEndSec": 59.92,
+      "outStartSec": 47.84,
+      "outEndSec": 48.34,
+      "durationSec": 0.5
+    },
+    {
+      "index": 27,
+      "rawStartSec": 60.64,
+      "rawEndSec": 62.8,
+      "outStartSec": 48.468,
+      "outEndSec": 50.628,
+      "durationSec": 2.16
+    },
+    {
+      "index": 28,
+      "rawStartSec": 63.3,
+      "rawEndSec": 63.92,
+      "outStartSec": 50.756,
+      "outEndSec": 51.376,
+      "durationSec": 0.62
+    },
+    {
+      "index": 29,
+      "rawStartSec": 64.26,
+      "rawEndSec": 65.98,
+      "outStartSec": 51.716,
+      "outEndSec": 53.436,
+      "durationSec": 1.72
+    },
+    {
+      "index": 30,
+      "rawStartSec": 66.64,
+      "rawEndSec": 67.78,
+      "outStartSec": 53.564,
+      "outEndSec": 54.704,
+      "durationSec": 1.14
+    },
+    {
+      "index": 31,
+      "rawStartSec": 68.32,
+      "rawEndSec": 68.56,
+      "outStartSec": 54.832,
+      "outEndSec": 55.072,
+      "durationSec": 0.24
+    },
+    {
+      "index": 32,
+      "rawStartSec": 69.2,
+      "rawEndSec": 71.66,
+      "outStartSec": 55.2,
+      "outEndSec": 57.66,
+      "durationSec": 2.46
+    },
+    {
+      "index": 33,
+      "rawStartSec": 71.9,
+      "rawEndSec": 72.98,
+      "outStartSec": 57.9,
+      "outEndSec": 58.98,
+      "durationSec": 1.08
+    },
+    {
+      "index": 34,
+      "rawStartSec": 74.08,
+      "rawEndSec": 74.56,
+      "outStartSec": 59.108,
+      "outEndSec": 59.588,
+      "durationSec": 0.48
+    },
+    {
+      "index": 35,
+      "rawStartSec": 75.3,
+      "rawEndSec": 76.8,
+      "outStartSec": 59.716,
+      "outEndSec": 61.216,
+      "durationSec": 1.5
+    },
+    {
+      "index": 36,
+      "rawStartSec": 77.18,
+      "rawEndSec": 78.72,
+      "outStartSec": 61.344,
+      "outEndSec": 62.884,
+      "durationSec": 1.54
+    },
+    {
+      "index": 37,
+      "rawStartSec": 79.42,
+      "rawEndSec": 79.92,
+      "outStartSec": 63.012,
+      "outEndSec": 63.512,
+      "durationSec": 0.5
+    }
+  ]
+}
