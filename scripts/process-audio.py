@@ -13,7 +13,7 @@ downward expander (clean gaps) -> RMS compressor (3:1, soft knee) ->
 pause tightening -> -14 LUFS (BS.1770) -> true-peak limiter (-1.5 dBTP).
 
 Usage:
-  python scripts/process-audio.py recordings/<raw>.wav <slug> [--reuse-cuts tmp/<slug>_segments.json] [--keep-silences]
+  python scripts/process-audio.py recordings/<raw>.wav <slug> [--reuse-cuts tmp/<slug>_segments.json] [--keep-silences] [--hold OUT_SEC:SECONDS ...]
 Outputs:
   public/audio/<slug>.mp3, tmp/<slug>_16k.wav, tmp/<slug>_segments.json
 """
@@ -333,6 +333,11 @@ def main() -> None:
     ap.add_argument("--reuse-cuts", help="segments JSON of an earlier run (keeps timing identical)")
     ap.add_argument("--keep-silences", action="store_true")
     ap.add_argument("--lufs", type=float, default=-14.0)
+    ap.add_argument(
+        "--hold", action="append", default=[], metavar="OUT_SEC:SECONDS",
+        help="insert a pause of SECONDS at output time OUT_SEC (times before any hold); "
+             "lets a beat breathe longer, e.g. --hold 59.65:2.0. Repeatable.",
+    )
     a = ap.parse_args()
 
     raw = load_any(a.input)
@@ -358,6 +363,12 @@ def main() -> None:
     if target_len is not None:
         n = int(round(target_len * SR))
         y = np.pad(y, (0, max(0, n - len(y))))[:n]
+
+    # pauses inserted on purpose (room to breathe for a calm beat)
+    for spec in sorted(a.hold, key=lambda h: -float(h.split(":")[0])):
+        at, dur = (float(v) for v in spec.split(":"))
+        i = int(round(at * SR))
+        y = np.concatenate([y[:i], np.zeros(int(round(dur * SR)), y.dtype), y[i:]])
 
     # the limiter shaves a little loudness off, so converge in two passes
     pre = y

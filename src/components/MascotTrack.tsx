@@ -28,6 +28,10 @@ function mascotSide(scene: SceneSpec, index: number): "left" | "right" {
 
 export function placementFor(scene: SceneSpec, index: number): Placement {
   const layout = sceneLayout(scene);
+  if (scene.ornament) {
+    // calm beat: smaller, centred, below the ornament
+    return { centerX: 540, headTop: 1150, size: 860, rotate: 0, out: false };
+  }
   if (layout === "card") {
     const side = mascotSide(scene, index);
     return {

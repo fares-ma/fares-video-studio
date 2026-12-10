@@ -15,6 +15,8 @@ interface KineticTitleProps {
   subtext?: string;
   sceneStartFrame: number;
   fontSize?: number;
+  /** override the display font (e.g. calligraphy) */
+  fontFamily?: string;
   /** "stack": one huge word per line for full-screen typo beats */
   variant?: "flow" | "stack";
 }
@@ -43,6 +45,7 @@ export const KineticTitle: React.FC<KineticTitleProps> = ({
   subtext,
   sceneStartFrame,
   fontSize = 104,
+  fontFamily,
   variant = "flow",
 }) => {
   const frame = useCurrentFrame();
@@ -114,7 +117,7 @@ export const KineticTitle: React.FC<KineticTitleProps> = ({
               dir={token.mono ? "ltr" : "rtl"}
               style={{
                 display: "inline-block",
-                fontFamily: token.mono ? FONTS.mono : FONTS.display,
+                fontFamily: token.mono ? FONTS.mono : fontFamily ?? FONTS.display,
                 fontWeight: FONTS.displayWeight,
                 fontSize: size,
                 lineHeight: stack ? 1.02 : 1.22,

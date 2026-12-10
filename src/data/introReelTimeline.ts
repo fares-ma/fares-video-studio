@@ -24,8 +24,8 @@ export const introReelTimeline: ReelTimeline = {
       ],
       subtext: "حسب ما انتوا في زمانكم",
       poses: [
-        { offsetSec: 0.0, pose: "01_welcome_smile" },
-        { offsetSec: 1.9, pose: "33_talking_enthusiastic" },
+        { offsetSec: 0.0, pose: "01_welcome_smile", react: "jump", emote: "sparkles" },
+        { offsetSec: 1.9, pose: "33_talking_enthusiastic", hands: [{ id: "wave_R_08", motion: "wave" }] },
       ],
       doodles: [
         { kind: "sparkle", x: 120, y: 250, scale: 0.95, color: "gold", delayFrames: 6 },
@@ -54,8 +54,8 @@ export const introReelTimeline: ReelTimeline = {
         sublabel: "وأهلاً بالـ 1% اللي عارفني",
       },
       poses: [
-        { offsetSec: 0.0, pose: "03_curious_thinking" },
-        { offsetSec: 1.95, pose: "27_shrug_idk" },
+        { offsetSec: 0.0, pose: "03_curious_thinking", react: "tilt", emote: "question" },
+        { offsetSec: 1.95, pose: "27_shrug_idk", react: "squash" },
       ],
       doodles: [
         { kind: "question", x: 110, y: 250, scale: 1.0, rotationDeg: -10, color: "gold", delayFrames: 8 },
@@ -79,8 +79,8 @@ export const introReelTimeline: ReelTimeline = {
       ],
       subtext: "خريج حاسبات ومعلومات",
       poses: [
-        { offsetSec: 0.0, pose: "02_explain_finger_up" },
-        { offsetSec: 1.45, pose: "34_calm_neutral_smile" },
+        { offsetSec: 0.0, pose: "02_explain_finger_up", react: "nod" },
+        { offsetSec: 1.45, pose: "34_calm_neutral_smile", emote: "blush" },
       ],
       doodles: [
         { kind: "underline", x: 430, y: 560, scale: 1.25, color: "gold", delayFrames: 34 },
@@ -106,8 +106,8 @@ export const introReelTimeline: ReelTimeline = {
       ],
       subtext: "خريج حاسبات في 2026؟",
       poses: [
-        { offsetSec: 0.0, pose: "06_skeptical_stop" },
-        { offsetSec: 2.7, pose: "22_squinting_suspicious" },
+        { offsetSec: 0.0, pose: "06_skeptical_stop", react: "recoil" },
+        { offsetSec: 2.7, pose: "22_squinting_suspicious", react: "tilt", emote: "question" },
       ],
       doodles: [
         { kind: "question", x: 880, y: 760, scale: 0.95, rotationDeg: 10, color: "cream", delayFrames: 30 },
@@ -127,16 +127,25 @@ export const introReelTimeline: ReelTimeline = {
         { text: "يطلع", atSec: 0.08 },
         { text: "يقولك", highlight: true, atSec: 0.68 },
       ],
+      // the hype words get tossed on the table as messy sticky notes, then
+      // "وكل الكلام الجميل ده" tidies them into a neat grid in one go
       uiCard: {
-        kind: "list",
-        title: "2026-tech-hype.ts",
-        items: ["AI", "MCP", "Tools", "Programming", "Languages"],
+        kind: "scatter",
+        items: [
+          { glyph: "AI", label: "ذكاء اصطناعي", tone: "gold" },
+          { glyph: "MCP", label: "بروتوكول", tone: "cream" },
+          { glyph: "Tools", label: "أدوات", tone: "dark" },
+          { glyph: "{ }", label: "Programming", tone: "cream" },
+          { glyph: "Aa", label: "Languages", tone: "gold" },
+        ],
         itemsAtSec: [1.56, 2.12, 3.08, 3.98, 5.28],
+        snapAtSec: 6.56,
+        columns: 3,
       },
       poses: [
         { offsetSec: 0.0, pose: "36_rolling_eyes_sarcastic" },
-        { offsetSec: 1.5, pose: "07_point_side_ui" },
-        { offsetSec: 5.75, pose: "21_side_glance_smirk" },
+        { offsetSec: 1.5, pose: "07_point_side_ui", react: "squash" },
+        { offsetSec: 5.75, pose: "21_side_glance_smirk", emote: "sparkles" },
       ],
       mascotSide: "left",
       doodles: [
@@ -144,11 +153,13 @@ export const introReelTimeline: ReelTimeline = {
       ],
       sfx: [
         { name: "paper_rustle", offsetSec: 0.0, volume: 0.16 },
-        { name: "ui_click", offsetSec: 1.56, volume: 0.18 },
-        { name: "ui_click", offsetSec: 2.12, volume: 0.16 },
-        { name: "ui_click", offsetSec: 3.08, volume: 0.16 },
-        { name: "ui_click", offsetSec: 3.98, volume: 0.16 },
-        { name: "ui_click", offsetSec: 5.28, volume: 0.16 },
+        { name: "paper_rustle", offsetSec: 1.56, volume: 0.16 },
+        { name: "paper_rustle", offsetSec: 2.12, volume: 0.14 },
+        { name: "paper_rustle", offsetSec: 3.08, volume: 0.14 },
+        { name: "paper_rustle", offsetSec: 3.98, volume: 0.14 },
+        { name: "paper_rustle", offsetSec: 5.28, volume: 0.14 },
+        { name: "whip_whoosh", offsetSec: 6.5, volume: 0.18 },
+        { name: "snap", offsetSec: 6.66, volume: 0.18 },
       ],
     },
     {
@@ -178,8 +189,7 @@ export const introReelTimeline: ReelTimeline = {
       transition: "whipZoom",
       headline: [
         { text: "فاضل", atSec: 1.92 },
-        { text: "5", highlight: true, atSec: 2.38 },
-        { text: "أسابيع!", highlight: true, atSec: 2.74 },
+        { text: "5 أسابيع!", highlight: true, atSec: 2.38 },
       ],
       uiCard: {
         kind: "stat",
@@ -189,12 +199,12 @@ export const introReelTimeline: ReelTimeline = {
       },
       poses: [
         { offsetSec: 0.0, pose: "34_calm_neutral_smile" },
-        { offsetSec: 1.9, pose: "24_nervous_sweat" },
-        { offsetSec: 4.3, pose: "28_facepalm" },
+        { offsetSec: 1.9, pose: "24_nervous_sweat", react: "recoil", emote: "shock" },
+        { offsetSec: 4.3, pose: "28_facepalm", react: "nod", emote: "sweat" },
       ],
       mascotSide: "right",
       doodles: [
-        { kind: "circle", x: 540, y: 300, scale: 1.5, color: "gold", delayFrames: 80 },
+        { kind: "sparkle", x: 110, y: 640, scale: 0.85, color: "gold", delayFrames: 76 },
       ],
       sfx: [
         { name: "whip_whoosh", offsetSec: -0.15, volume: 0.2 },
@@ -214,8 +224,8 @@ export const introReelTimeline: ReelTimeline = {
         { text: "يوميات", highlight: true, atSec: 3.05 },
       ],
       poses: [
-        { offsetSec: 0.0, pose: "34_calm_neutral_smile" },
-        { offsetSec: 1.5, pose: "15_writing_notes" },
+        { offsetSec: 0.0, pose: "34_calm_neutral_smile", hands: [{ id: "open_palm_R_01", motion: "beat" }] },
+        { offsetSec: 1.5, pose: "15_writing_notes", react: "nod" },
       ],
       doodles: [
         { kind: "underline", x: 300, y: 470, scale: 1.1, color: "gold", delayFrames: 98 },
@@ -244,8 +254,8 @@ export const introReelTimeline: ReelTimeline = {
         outputLine: "✓ tracking what I learn before service",
       },
       poses: [
-        { offsetSec: 0.0, pose: "31_holding_coffee" },
-        { offsetSec: 3.4, pose: "02_explain_finger_up" },
+        { offsetSec: 0.0, pose: "31_holding_coffee", emote: "music" },
+        { offsetSec: 3.4, pose: "02_explain_finger_up", react: "squash" },
       ],
       mascotSide: "right",
       sfx: [
@@ -267,8 +277,8 @@ export const introReelTimeline: ReelTimeline = {
       ],
       subtext: "من غير قالب ثابت",
       poses: [
-        { offsetSec: 0.0, pose: "13_confused_scratching" },
-        { offsetSec: 2.2, pose: "29_aha_idea" },
+        { offsetSec: 0.0, pose: "13_confused_scratching", emote: "question" },
+        { offsetSec: 2.2, pose: "29_aha_idea", react: "jump", emote: "idea" },
       ],
       doodles: [
         { kind: "question", x: 115, y: 250, scale: 0.95, rotationDeg: -10, color: "gold", delayFrames: 10 },
@@ -299,8 +309,8 @@ export const introReelTimeline: ReelTimeline = {
         rightValue: "أدوات لسه نازلة",
       },
       poses: [
-        { offsetSec: 0.0, pose: "32_typing_fast" },
-        { offsetSec: 5.1, pose: "27_shrug_idk" },
+        { offsetSec: 0.0, pose: "32_typing_fast", react: "nod" },
+        { offsetSec: 5.1, pose: "27_shrug_idk", react: "squash", emote: "sweat" },
       ],
       mascotSide: "left",
       sfx: [
@@ -317,17 +327,33 @@ export const introReelTimeline: ReelTimeline = {
         { text: "هشارك", atSec: 0.43 },
         { text: "يومياتي", highlight: true, atSec: 0.93 },
       ],
-      subtext: "اللي بذاكره وبتابعه",
+      // diary snapshots tossed in a pile, then laid out neatly
+      uiCard: {
+        kind: "scatter",
+        items: [
+          { src: "poses/31_holding_coffee.png", label: "قهوة الصبح" },
+          { src: "poses/15_writing_notes.png", label: "مذاكرة" },
+          { src: "poses/32_typing_fast.png", label: "كود" },
+          { src: "poses/29_aha_idea.png", label: "فكرة جديدة" },
+          { src: "poses/12_holding_phone.png", label: "أتابع" },
+          { src: "poses/23_laughing_eyes_closed.png", label: "ضحك" },
+        ],
+        itemsAtSec: [0.45, 0.62, 0.79, 0.96, 1.13, 1.3],
+        snapAtSec: 1.95,
+        columns: 3,
+      },
+      mascotSide: "right",
       poses: [
         { offsetSec: 0.0, pose: "12_holding_phone" },
-        { offsetSec: 1.5, pose: "34_calm_neutral_smile" },
-      ],
-      doodles: [
-        { kind: "heart", x: 870, y: 260, scale: 0.7, color: "gold", delayFrames: 30 },
+        { offsetSec: 1.95, pose: "34_calm_neutral_smile", react: "nod", hands: [{ id: "thumbs_up_R_11", motion: "pop" }] },
       ],
       sfx: [
         { name: "whip_whoosh", offsetSec: -0.15, volume: 0.2 },
-        { name: "subtle_pop", offsetSec: 0.93, volume: 0.18 },
+        { name: "paper_rustle", offsetSec: 0.45, volume: 0.15 },
+        { name: "paper_rustle", offsetSec: 0.79, volume: 0.13 },
+        { name: "paper_rustle", offsetSec: 1.13, volume: 0.13 },
+        { name: "whip_whoosh", offsetSec: 1.88, volume: 0.16 },
+        { name: "subtle_pop", offsetSec: 2.0, volume: 0.18 },
       ],
     },
     {
@@ -343,7 +369,7 @@ export const introReelTimeline: ReelTimeline = {
       ],
       poses: [
         { offsetSec: 0.0, pose: "05_wink_stylus" },
-        { offsetSec: 2.84, pose: "14_cool_ok_smirk" },
+        { offsetSec: 2.84, pose: "14_cool_ok_smirk", react: "squash", emote: "sparkles" },
       ],
       doodles: [
         { kind: "sparkle", x: 120, y: 255, scale: 0.95, color: "gold", delayFrames: 64 },
@@ -366,7 +392,7 @@ export const introReelTimeline: ReelTimeline = {
       poses: [
         { offsetSec: 0.0, pose: "34_calm_neutral_smile" },
         { offsetSec: 1.5, pose: "21_side_glance_smirk" },
-        { offsetSec: 2.45, pose: "23_laughing_eyes_closed" },
+        { offsetSec: 2.45, pose: "23_laughing_eyes_closed", react: "squash" },
       ],
       doodles: [
         { kind: "burst", x: 870, y: 260, scale: 0.95, color: "gold", delayFrames: 64 },
@@ -378,29 +404,36 @@ export const introReelTimeline: ReelTimeline = {
     },
     {
       id: "10a-salawat",
+      // a calm beat: the master holds 0.4 s before and 2 s after the line
+      // (process-audio --hold 59.04:0.4 --hold 59.65:2.0)
       startSec: 57.65,
-      endSec: 59.5,
+      endSec: 61.9,
       transition: "focusPull",
+      ornament: "salawat",
+      ornamentRevealSec: 2.45,
+      headlineFont: "calligraphy",
       headline: [
-        { text: "صلّ", atSec: 1.29 },
-        { text: "على", atSec: 1.63 },
-        { text: "النبي ﷺ", highlight: true, atSec: 1.71 },
+        { text: "صلّ", atSec: 1.86 },
+        { text: "على", atSec: 2.03 },
+        { text: "النبي", highlight: true, atSec: 2.11 },
       ],
       subtext: "بس ما تنساش",
+      autoBlink: false,
       poses: [
         { offsetSec: 0.0, pose: "10_shushing_secret" },
-        { offsetSec: 1.29, pose: "40_finger_heart_cta" },
+        { offsetSec: 1.86, pose: "34_calm_neutral_smile" },
+        { offsetSec: 2.45, pose: "18_blink_smile", hands: [{ id: "finger_heart_R_40", motion: "pop", delaySec: 0.3 }] },
       ],
-      doodles: [
-        { kind: "sparkle", x: 120, y: 260, scale: 0.95, color: "gold", delayFrames: 40 },
-        { kind: "heart", x: 880, y: 250, scale: 0.75, color: "cream", delayFrames: 46 },
+      sfx: [
+        { name: "chime_soft", offsetSec: 1.86, volume: 0.2 },
+        { name: "riser_short", offsetSec: 2.0, volume: 0.1 },
+        { name: "chime_soft", offsetSec: 2.5, volume: 0.16 },
       ],
-      sfx: [{ name: "chime_soft", offsetSec: 1.29, volume: 0.22 }],
     },
     {
       id: "10b-cta",
-      startSec: 59.5,
-      endSec: 62.85,
+      startSec: 61.9,
+      endSec: 65.25,
       transition: "whipZoom",
       headline: [
         { text: "لايك", atSec: 0.86 },
@@ -409,9 +442,9 @@ export const introReelTimeline: ReelTimeline = {
       ],
       subtext: "على السريع",
       poses: [
-        { offsetSec: 0.0, pose: "39_snap_fingers_smirk" },
-        { offsetSec: 0.86, pose: "11_thumbs_up" },
-        { offsetSec: 2.3, pose: "30_pointing_down_cta" },
+        { offsetSec: 0.0, pose: "39_snap_fingers_smirk", react: "squash" },
+        { offsetSec: 0.86, pose: "11_thumbs_up", react: "jump", emote: "sparkles" },
+        { offsetSec: 2.3, pose: "30_pointing_down_cta", react: "nod" },
       ],
       doodles: [
         { kind: "dashArrow", x: 860, y: 1150, scale: 0.95, rotationDeg: 60, color: "gold", delayFrames: 70 },
@@ -425,15 +458,15 @@ export const introReelTimeline: ReelTimeline = {
     },
     {
       id: "11-outro",
-      startSec: 62.85,
-      endSec: 64.05,
+      startSec: 65.25,
+      endSec: 66.45,
       transition: "focusPull",
       headline: [
         { text: "تصبحوا", atSec: 0.05 },
         { text: "على", atSec: 0.39 },
         { text: "خير", highlight: true, atSec: 0.47 },
       ],
-      poses: [{ offsetSec: 0.0, pose: "08_wave_outro" }],
+      poses: [{ offsetSec: 0.0, pose: "34_calm_neutral_smile", hands: [{ id: "wave_R_08", motion: "wave" }] }],
       doodles: [{ kind: "sparkle", x: 880, y: 250, scale: 0.9, color: "cream", delayFrames: 8 }],
       sfx: [{ name: "soft_whoosh", offsetSec: -0.1, volume: 0.16 }],
     },

@@ -6,6 +6,7 @@ import { SAFE_ZONES, VIDEO_CONFIG } from "../tokens/theme";
 import type { SceneSpec } from "../types/timeline";
 import { DoodlesLayer } from "./DoodlesLayer";
 import { KineticTitle } from "./KineticTitle";
+import { SalawatOrnament } from "./SalawatOrnament";
 import { TechUICard } from "./TechUICard";
 
 interface SceneContentProps {
@@ -55,7 +56,8 @@ export const SceneContent: React.FC<SceneContentProps> = ({ scene, x, y, recedeF
     opacity *= t;
   }
 
-  const headSize = layout === "card" ? 104 : 128;
+  const calligraphy = scene.headlineFont === "calligraphy";
+  const headSize = calligraphy ? 150 : layout === "card" ? 104 : 128;
   const bleedT = interpolate(frame - start, [0, 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
@@ -95,6 +97,10 @@ export const SceneContent: React.FC<SceneContentProps> = ({ scene, x, y, recedeF
         </div>
       ) : null}
 
+      {scene.ornament === "salawat" ? (
+        <SalawatOrnament sceneStartFrame={start} revealSec={scene.ornamentRevealSec ?? 1.5} />
+      ) : null}
+
       {scene.doodles ? <DoodlesLayer doodles={scene.doodles} sceneStartFrame={start} /> : null}
 
       <div
@@ -108,7 +114,7 @@ export const SceneContent: React.FC<SceneContentProps> = ({ scene, x, y, recedeF
           flexDirection: "column",
           alignItems: "center",
           justifyContent: layout === "typo" ? "center" : "flex-start",
-          paddingTop: layout === "typo" ? 0 : layout === "card" ? 40 : 150,
+          paddingTop: layout === "typo" ? 0 : layout === "card" || scene.ornament ? 40 : 150,
           gap: layout === "card" ? 56 : 40,
         }}
       >
@@ -118,6 +124,7 @@ export const SceneContent: React.FC<SceneContentProps> = ({ scene, x, y, recedeF
           sceneStartFrame={start}
           fontSize={headSize}
           variant={layout === "typo" ? "stack" : "flow"}
+          fontFamily={calligraphy ? FONTS.calligraphy : undefined}
         />
         {scene.uiCard ? <TechUICard card={scene.uiCard} sceneStartFrame={start} /> : null}
       </div>

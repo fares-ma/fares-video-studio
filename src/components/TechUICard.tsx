@@ -10,6 +10,7 @@ import {
 import { FONTS } from "../tokens/fonts";
 import { COLORS } from "../tokens/theme";
 import type { UICardSpec } from "../types/timeline";
+import { ScatterBoard } from "./ScatterBoard";
 
 interface TechUICardProps {
   card: UICardSpec;
@@ -121,6 +122,19 @@ export const TechUICard: React.FC<TechUICardProps> = ({
     transform: `translateY(${translateY + idleFloat}px) scale(${scale})`,
     opacity: entry,
   };
+
+  if (card.kind === "scatter") {
+    return (
+      <ScatterBoard
+        title={card.title}
+        items={card.items}
+        itemsAtSec={card.itemsAtSec}
+        snapAtSec={card.snapAtSec}
+        columns={card.columns}
+        sceneStartFrame={sceneStartFrame}
+      />
+    );
+  }
 
   if (card.kind === "prompt") {
     const charsVisible = Math.floor(

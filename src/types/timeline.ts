@@ -1,3 +1,4 @@
+import type { HandId } from "../data/handsManifest";
 import type { PoseId } from "../data/posesManifest";
 
 export type TransitionType =
@@ -46,7 +47,48 @@ export interface PoseCue {
    * loud. Only meaningful for head-only poses; default true for those.
    */
   talk?: boolean;
+  /**
+   * Separate gesture hands laid over the face (any face, e.g. a talking one).
+   * Hands share the head anchor, so they land where they were drawn.
+   */
+  hands?: HandCue[];
+  /** One-shot body reaction when this cue starts */
+  react?: ReactionKind;
+  /** Cartoon emote drawn around the head while this cue is active */
+  emote?: EmoteKind;
 }
+
+/**
+ *  pop:    springs in from the wrist (default)
+ *  wave:   keeps waving from the wrist
+ *  beat:   bounces on the voice (talking gestures)
+ *  shake:  quick nervous shake
+ */
+export type HandMotion = "pop" | "wave" | "beat" | "shake";
+
+export interface HandCue {
+  id: HandId;
+  motion?: HandMotion;
+  /** delay after the cue starts, seconds */
+  delaySec?: number;
+}
+
+/** jump: hop up; shake: no-no head shake; nod: yes nod; tilt: curious tilt;
+ *  squash: squash & stretch punch; recoil: jolt back (shock) */
+export type ReactionKind = "jump" | "shake" | "nod" | "tilt" | "squash" | "recoil";
+
+export type EmoteKind =
+  | "sweat"
+  | "anger"
+  | "sparkles"
+  | "question"
+  | "exclaim"
+  | "blush"
+  | "idea"
+  | "hearts"
+  | "shock"
+  | "zzz"
+  | "music";
 
 export type DoodleKind =
   | "arrow"
@@ -108,7 +150,30 @@ export type UICardSpec =
       items: string[];
       /** when each item is spoken (seconds from scene start); staggered if omitted */
       itemsAtSec?: number[];
+    }
+  | {
+      /**
+       * A messy pile of photos / sticky notes tossed in one by one, that snaps
+       * into a neat grid all at once at `snapAtSec`.
+       */
+      kind: "scatter";
+      title?: string;
+      items: ScatterItem[];
+      /** when each item lands in the pile (seconds from scene start) */
+      itemsAtSec?: number[];
+      snapAtSec: number;
+      columns?: number;
     };
+
+export interface ScatterItem {
+  /** caption / sticky-note text */
+  label?: string;
+  /** image under public/, e.g. "poses/08_wave_outro.png" */
+  src?: string;
+  /** big glyph instead of an image (emoji-free: short latin/arabic text) */
+  glyph?: string;
+  tone?: "cream" | "gold" | "dark";
+}
 
 export interface SfxCue {
   name: SfxName;
@@ -152,6 +217,15 @@ export interface SceneSpec {
   layout?: SceneLayout;
   /** Side the mascot stands on in card layout; alternates when omitted */
   mascotSide?: "left" | "right";
+  /**
+   * Special decoration behind the headline:
+   *  salawat: slow golden rosette, light rays and rising sparks (a calm beat)
+   */
+  ornament?: "salawat";
+  /** when the ornament's calligraphy line appears, seconds from scene start */
+  ornamentRevealSec?: number;
+  /** Headline font override for this scene */
+  headlineFont?: "calligraphy";
 }
 
 export interface AudioEnvelope {

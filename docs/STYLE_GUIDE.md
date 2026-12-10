@@ -40,6 +40,7 @@
   - ملاحظة: Aref Ruqaa ما بيمدّش الكشيدة، فلو اخترناه نخلي الكشيدة لخط تاني أو نلغيها.
 - **الشرح والـ UI:** IBM Plex Sans Arabic (500/600).
 - **الإنجليزي والكود:** JetBrains Mono (`mono: true` في الكلمة).
+- **الخط الرقعة:** Aref Ruqaa 700 (`FONTS.calligraphy`، متسطّب محلياً من `@fontsource`). مخصص للحظات الهادية زي الصلاة على النبي (`headlineFont: "calligraphy"`).
 
 **قواعد النص:**
 - 2–4 كلمات لكل Beat. مش Subtitles.
@@ -78,7 +79,13 @@
 
 ## 7. الشخصية (`MascotTrack` + `MascotRig`)
 
-- **40 وضعية** في `public/poses/` (800×800 RGBA). الراس متثبّت: التاج عند `(400, 140)` وعرض التاج 330px. **مصدرها** `scripts/extract-poses.py` (راجع §10).
+- **40 وضعية** في `public/poses/` (800×800 RGBA). الراس متثبّت: التاج عند `(400, 140)` وعرض التاج 330px. **مصدرها** `scripts/extract-poses.py` (راجع §10):
+  - الألوان والحدود بتتاخد من الشيتات الأصلية، فالدقن والودان كاملة. الوشوش 17–20 بتتقص من الشيت مباشرة، لأن ملفات الكيت بتاعتها مقصوصة من تحت.
+  - الإيدين متسابة مفتوحة عند الرسغ. الكف بيتقفل بـ watershed عند أضيق نقطة بين خطّي الرسغ.
+  - في `WRIST_CUTS` قص يدوي عند الرسغ بخط حبر للوضعيات 03 / 10 / 15 / 25. أما 13 و 28 فالدراع بيختفي تدريجياً (`"fade"`)، لأن الوش مرسوم وراه.
+- **الإيدين المنفصلة:** 29 إيد في `public/hands/` بيطلّعها `scripts/extract-hands.py` من الوضعيات (نفس الكانفس ونفس مكان الراس). أي `PoseCue` ممكن يحط عليه `hands: [{ id, motion }]`، فتشتغل حركة البُق والإيد بتشاور في نفس الوقت. الحركات: `pop` · `wave` (تلويح) · `beat` (بتتهز مع الصوت) · `shake`. بتتلف حوالين الرسغ (`pivot` من المانيفست).
+- **ردود الفعل** (`react`): `jump` · `shake` · `nod` · `tilt` · `squash` · `recoil`. بتتلعب مرة واحدة أول ما الـ cue يبدأ.
+- **التعبيرات الكرتونية** (`emote`، في `src/components/Emote.tsx`): `sweat` · `anger` · `sparkles` · `question` · `exclaim` · `blush` · `idea` · `hearts` · `shock` · `zzz` · `music`. بتترسم حوالين الراس وبتفضل ظاهرة طول ما الـ cue شغال.
 - **حافة استيكر** كريمي + ظل صلب + ظل ناعم (SVG filter على `<Img>`).
 - **بتتحرك في الكادر:** بتمشي بـ spring لمكانها الجديد في كل مشهد، وبتتحرك عكس الكاميرا (parallax) مع blur في الحركات السريعة.
 - **حركة البُق:** في الوضعيات `17 / 33 / 34` (أو أي cue فيه `talk: true`) بتتبدل بين بُق مقفول ونص مفتوح ومفتوح على حسب علو الصوت (`src/data/envelopes/<slug>.json`).
@@ -88,7 +95,9 @@
 
 ## 8. الكروت والـ Doodles
 
-- **الكروت** (`TechUICard`): `prompt` · `code` · `compare` · `stat` · `image` · `list`. القائمة بتظهر عنصر عنصر مع النطق لو حددت `itemsAtSec`.
+- **الكروت** (`TechUICard`): `prompt` · `code` · `compare` · `stat` · `image` · `list` · `scatter`. القائمة بتظهر عنصر عنصر مع النطق لو حددت `itemsAtSec`.
+- **`scatter`** (`ScatterBoard`): صور (`src`) أو ورق لاصق (`glyph` + `label`) بيتّرموا واحدة واحدة متكركبين وبزوايا عشوائية (`itemsAtSec`)، وبعدين كلهم بيترصّوا في شبكة مرة واحدة عند `snapAtSec`. معاه `whip_whoosh` و `snap`.
+- **`ornament: "salawat"`:** نجمة ثمانية دهبي بتلف ببطء، وأشعة نور، وشرار طالع لفوق، و"صلّى الله عليه وسلّم" بتتكتب بالرقعة عند `ornamentRevealSec`. الشخصية بتصغر وتنزل تحت الزخرفة.
 - **الـ Doodles** (`DoodlesLayer`): `arrow` · `dashArrow` · `circle` · `sparkle` · `grid` · `question` · `underline` · `burst` · `heart`، بخط 7px كريمي أو ذهبي، وبتترسم قدام العين (trim-path).
 
 ## 9. الصوت
@@ -97,6 +106,9 @@
 HPF 85Hz → EQ مضبوط على طيف الكلام القياسي (−2dB@290 · −3dB@560 · **+5.5dB@2kHz** · +1dB@3.4k · +2dB shelf@9k) → De-esser → Expander للفراغات → كومبريسور 3:1 soft-knee → قص الوقفات (أكتر من 0.36s) → **−14 LUFS** → Limiter عند −1.5 dBTP.
 - مفيش spectral denoise ولا tanh، لأن الأوضة هادية أصلاً (الضوضاء عند −65dB) والاتنين كانوا بيضيفوا تشويه.
 - `--reuse-cuts tmp/<slug>_segments.json` بيعيد المعالجة بنفس نقط القص، فتوقيتات التايملاين ما تتغيرش.
+- `--hold OUT_SEC:SECONDS` (ممكن يتكرر) بيضيف وقفة مقصودة عشان لحظة تاخد وقتها. في الفيديو التعريفي: `--hold 59.04:0.4 --hold 59.65:2.0` حوالين الصلاة على النبي. كل التوقيتات اللي بعد الوقفة بتتزق بمدتها.
+
+**علو الصوت النهائي** (`scripts/finalize-audio.mjs`): بعد الرندر، loudnorm بمرحلتين (linear) بيوصّل الفيديو لـ **−14 LUFS / −1.5 dBTP** من غير ما يعيد ترميز الصورة. الفيديو اللي بيتنشر هو اللي من غير `-raw` في اسمه.
 
 **الـ SFX** (`scripts/generate-sfx.py`، كلها متولّدة):
 
@@ -127,8 +139,10 @@ node scripts/audio-envelope.mjs public/audio/<slug>.mp3
 # 4) كتابة src/data/<slug>Timeline.ts من tmp/<slug>_words.txt + تسجيلها في Root.tsx
 # 5) معاينة سريعة
 npx remotion still <CompId> out/previews/x.jpg --frame=300 --scale=0.4
-# 6) الرندر النهائي
-npx remotion render <CompId> out/<slug>.mp4
+# 6) الرندر النهائي + علو الصوت
+npx remotion render <CompId> out/<slug>-raw.mp4
+node scripts/finalize-audio.mjs out/<slug>-raw.mp4 out/<slug>.mp4
 ```
+بعد أي تعديل في الوضعيات: `python scripts/extract-poses.py` وبعده `python scripts/extract-hands.py`.
 
 **تقسيم الشغل:** فارس بيبعت التسجيل. Claude بيعمل الماستر والتفريغ، ويكتب الـ Storyboard (الكلمات الانتقائية والوضعيات والكروت والانتقالات) للمراجعة، وبعد الموافقة بيكتب التايملاين ويرندر، ومعاه الكابشن والهاشتاجات والغلاف.
