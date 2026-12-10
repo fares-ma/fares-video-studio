@@ -12,6 +12,7 @@ import type { PoseId } from "../data/posesManifest";
 import type { HandCue, PoseCue, ReactionKind } from "../types/timeline";
 import { COLORS } from "../tokens/theme";
 import { Emote } from "./Emote";
+import { EyeOverlay } from "./EyeOverlay";
 
 interface MascotRigProps {
   cues: PoseCue[];
@@ -95,6 +96,56 @@ function reaction(kind: ReactionKind | undefined, t: number, fps: number) {
       out.x = 10 * Math.sin(t * 2.2) * decay(8);
       break;
     }
+    case "dramaZoom": {
+      // snap in, hold, faint tremble
+      const k = spring({ frame: t, fps, config: { damping: 18, stiffness: 420, mass: 0.5 } });
+      out.sx = out.sy = 1 + 0.32 * k;
+      out.y = -60 * k;
+      out.x = 2.5 * Math.sin(t * 2.9) * k;
+      break;
+    }
+    case "spin": {
+      const p = Math.min(1, t / 18);
+      const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      out.rot = 360 * e;
+      out.y = -70 * Math.sin(Math.PI * p);
+      break;
+    }
+    case "sink": {
+      const k = spring({ frame: t, fps, config: { damping: 16, stiffness: 70 } });
+      out.y = 150 * k;
+      out.sy = 1 - 0.08 * k;
+      out.sx = 1 + 0.04 * k;
+      out.rot = -4 * k;
+      break;
+    }
+    case "shiver":
+      out.x = 5 * Math.sin(t * 3.1);
+      out.rot = 1.2 * Math.sin(t * 2.3);
+      out.sy = 1 - 0.015 * Math.abs(Math.sin(t * 1.7));
+      break;
+    case "peek": {
+      const k = spring({ frame: t, fps, config: { damping: 13, stiffness: 110 } });
+      out.y = 520 * (1 - k) + 160;
+      out.rot = 14 * (1 - 0.3 * k) + 2 * Math.sin(t * 0.12);
+      break;
+    }
+    case "happyBounce":
+      out.y = -34 * Math.abs(Math.sin(t * 0.33));
+      out.sy = 1 + 0.03 * Math.sin(t * 0.66);
+      out.rot = 3 * Math.sin(t * 0.33);
+      break;
+    case "float":
+      out.y = -30 - 26 * Math.sin(t * 0.06);
+      out.rot = 2.5 * Math.sin(t * 0.045);
+      break;
+    case "leanIn": {
+      const k = spring({ frame: t, fps, config: { damping: 12, stiffness: 150 } });
+      out.sx = out.sy = 1 + 0.12 * k;
+      out.y = 40 * k;
+      out.rot = 4 * k;
+      break;
+    }
   }
   return out;
 }
@@ -106,8 +157,35 @@ function handTransform(h: HandCue, t: number, fps: number, loudness: number, fra
   const pop = spring({ frame: local, fps, config: { damping: 11, stiffness: 210, mass: 0.7 } });
   let rot = side * 28 * (1 - pop) + 1.6 * Math.sin(frame * 0.11 + side);
   let y = 0;
+  let x = 0;
+  let extraScale = 1;
   const motion = h.motion ?? "pop";
   if (motion === "wave") rot += 15 * Math.sin(local * 0.42) * pop;
+  if (motion === "thrust") {
+    const k = Math.max(0, Math.sin(Math.min(1, local / 10) * Math.PI)) * Math.exp(-Math.max(0, local - 5) / 12);
+    extraScale = 1 + 0.28 * k;
+    x -= side * 30 * k;
+    y -= 30 * k;
+  }
+  if (motion === "tap") {
+    const k = Math.max(0, Math.sin(local * 0.55));
+    y += 16 * k * k;
+    rot += side * 4 * k;
+  }
+  if (motion === "swipe") {
+    x += 34 * Math.sin(local * 0.3) * pop;
+    rot += 8 * Math.sin(local * 0.3) * pop;
+  }
+  if (motion === "raise") {
+    const k = spring({ frame: local, fps, config: { damping: 14, stiffness: 90 } });
+    y += 260 * (1 - k);
+    rot = side * 10 * (1 - k) + 1.2 * Math.sin(frame * 0.08);
+  }
+  if (motion === "drift") {
+    x += 14 * Math.sin(local * 0.05 + side);
+    y += 18 * Math.sin(local * 0.04);
+    rot += 4 * Math.sin(local * 0.05);
+  }
   if (motion === "beat") {
     rot += side * 7 * loudness;
     y -= 14 * loudness;
@@ -115,8 +193,9 @@ function handTransform(h: HandCue, t: number, fps: number, loudness: number, fra
   if (motion === "shake") rot += 6 * Math.sin(local * 1.6);
   return {
     visible: local >= 0,
-    scale: interpolate(pop, [0, 1], [0.35, 1]),
+    scale: (motion === "raise" ? 1 : interpolate(pop, [0, 1], [0.35, 1])) * extraScale,
     rot,
+    x,
     y,
     opacity: interpolate(local, [0, 3], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
     pivot: meta.pivot,
@@ -165,6 +244,7 @@ export const MascotRig: React.FC<MascotRigProps> = ({
   const blinkCycle = (localFrame + 37) % 96;
   if (
     autoBlink &&
+    !cue.eyes &&
     BLINK_SAFE.has(pose) &&
     loudness < 0.2 &&
     sinceSwap > 12 &&
@@ -228,6 +308,7 @@ export const MascotRig: React.FC<MascotRigProps> = ({
       {/* pose + separate hands share ONE sticker rim, so they read as one drawing */}
       <div style={{ position: "relative", width: size, height: size, filter: `url(#${filterId})` }}>
         <Img src={staticFile(`images/poses/${pose}.png`)} style={{ width: size, height: size, display: "block" }} />
+        {cue.eyes ? <EyeOverlay pose={pose} kind={cue.eyes} t={sinceSwap} size={size} /> : null}
         {(cue.hands ?? []).map((h, idx) => {
           const ht = handTransform(h, sinceSwap, fps, loudness, frame);
           if (!ht.visible) return null;
@@ -243,13 +324,13 @@ export const MascotRig: React.FC<MascotRigProps> = ({
                 height: size,
                 opacity: ht.opacity,
                 transformOrigin: `${ht.pivot[0] * k}px ${ht.pivot[1] * k}px`,
-                transform: `translateY(${ht.y * k}px) rotate(${ht.rot}deg) scale(${ht.scale})`,
+                transform: `translate(${ht.x * k}px, ${ht.y * k}px) rotate(${ht.rot}deg) scale(${ht.scale})`,
               }}
             />
           );
         })}
       </div>
-      {cue.emote ? <Emote kind={cue.emote} t={sinceSwap} fps={fps} size={size} /> : null}
+      {cue.emote ? <Emote kind={cue.emote} t={sinceSwap} fps={fps} size={size} text={cue.emoteText} pose={pose} /> : null}
     </div>
   );
 };

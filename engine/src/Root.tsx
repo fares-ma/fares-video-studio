@@ -1,6 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { Cover, coverSchema } from "./compositions/Cover";
+import { LIBRARY, Library, libraryLayout, LibrarySheet, SHEET_COLS, SHEET_TILE } from "./compositions/Library";
 import { EPISODES } from "./episodes";
 import { ReelComposition, type ReelCompositionProps } from "./ReelComposition";
 import { VIDEO_CONFIG } from "./tokens/theme";
@@ -31,5 +32,15 @@ export const RemotionRoot: React.FC = () => (
         </React.Fragment>
       );
     })}
+    {/* catalog of every reaction / hand / eye / emote / effect / card: npm run library */}
+    <Composition id="library" component={Library} durationInFrames={libraryLayout().total} {...common} />
+    <Composition
+      id="library-sheet"
+      component={LibrarySheet}
+      durationInFrames={1}
+      fps={VIDEO_CONFIG.fps}
+      width={SHEET_COLS * SHEET_TILE.w}
+      height={Math.ceil(LIBRARY.length / SHEET_COLS) * SHEET_TILE.h}
+    />
   </>
 );

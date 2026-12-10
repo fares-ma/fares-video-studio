@@ -10,6 +10,10 @@ import {
 import { FONTS } from "../tokens/fonts";
 import { COLORS } from "../tokens/theme";
 import type { UICardSpec } from "../types/timeline";
+import { ChatCard } from "./cards/ChatCard";
+import { ChecklistCard } from "./cards/ChecklistCard";
+import { CountdownCard } from "./cards/CountdownCard";
+import { ScreenCard } from "./cards/ScreenCard";
 import { ScatterBoard } from "./ScatterBoard";
 
 interface TechUICardProps {
@@ -122,6 +126,18 @@ export const TechUICard: React.FC<TechUICardProps> = ({
     transform: `translateY(${translateY + idleFloat}px) scale(${scale})`,
     opacity: entry,
   };
+
+  // new interactive cards bring their own frame; they still get the card entry motion
+  const wrap = (node: React.ReactNode) => (
+    <div style={{ transform: `translateY(${translateY + idleFloat}px) scale(${scale})`, opacity: entry }}>{node}</div>
+  );
+  if (card.kind === "chat") return wrap(<ChatCard title={card.title} messages={card.messages} sceneStartFrame={sceneStartFrame} />);
+  if (card.kind === "screen")
+    return wrap(<ScreenCard frame={card.frame} src={card.src} url={card.url} focus={card.focus} sceneStartFrame={sceneStartFrame} />);
+  if (card.kind === "countdown")
+    return <CountdownCard daysLeft={card.daysLeft} label={card.label} crossDays={card.crossDays} sceneStartFrame={sceneStartFrame} />;
+  if (card.kind === "checklist")
+    return <ChecklistCard title={card.title} items={card.items} tickAtSec={card.tickAtSec} sceneStartFrame={sceneStartFrame} />;
 
   if (card.kind === "scatter") {
     return (
@@ -413,7 +429,7 @@ export const TechUICard: React.FC<TechUICardProps> = ({
     );
   }
 
-  // kind === "image"
+  if (card.kind !== "image") return null;
   return (
     <div style={baseCardStyle}>
       <WindowDots title={card.title} />

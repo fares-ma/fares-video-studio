@@ -228,6 +228,83 @@ def impact():
     return fade(norm(x, -2))
 
 
+# ------------------------------------------------- library set (v5)
+def dun():
+    """Dramatic look: two low hits, the second longer (dun... DUN)."""
+    out = np.zeros(int(1.1 * SR))
+    for at, f0, dec, amp in [(0.0, 98, 0.18, 0.7), (0.32, 73.4, 0.6, 1.0)]:
+        tt = t(0.8)
+        x = np.zeros_like(tt)
+        for ratio, a in [(1, 1), (2, 0.5), (3, 0.25), (4.2, 0.12)]:
+            x += a * np.sin(2 * np.pi * f0 * ratio * tt)
+        x *= env_ad(len(tt), 0.004, dec, 3) * amp
+        i = int(at * SR)
+        out[i : i + len(x)] += x[: len(out) - i]
+    return fade(norm(lp(out, 2500), -2), 30)
+
+
+def glitch():
+    """Digital glitch: bit-crushed buzz bursts."""
+    n = int(0.35 * SR)
+    x = np.zeros(n)
+    pos = 0
+    while pos < n:
+        ln = int(rng.uniform(0.015, 0.05) * SR)
+        f = rng.uniform(80, 900)
+        seg = np.sign(np.sin(2 * np.pi * f * np.arange(ln) / SR)) * rng.uniform(0.3, 1)
+        seg += hp(rng.standard_normal(ln), 3000) * 0.4
+        x[pos : pos + ln] += seg[: n - pos]
+        pos += ln + int(rng.uniform(0, 0.02) * SR)
+    x = np.round(x * 6) / 6
+    return fade(norm(x, -9))
+
+
+def typing():
+    """Keyboard: a short burst of key clicks."""
+    n = int(0.9 * SR)
+    x = np.zeros(n)
+    at = 0.0
+    while at < 0.8:
+        ln = int(0.03 * SR)
+        k = bp(rng.standard_normal(ln), 1500, 5000) * env_ad(ln, 0.0003, 0.008) * rng.uniform(0.5, 1)
+        i = int(at * SR)
+        x[i : i + ln] += k[: n - i]
+        at += rng.uniform(0.05, 0.11)
+    return fade(norm(x, -8))
+
+
+def confetti():
+    """Party pop + paper flutter."""
+    tt = t(0.9)
+    pop = bp(rng.standard_normal(len(tt)), 600, 3000) * env_ad(len(tt), 0.0005, 0.03)
+    flutter = hp(rng.standard_normal(len(tt)), 3000) * env_ad(len(tt), 0.05, 0.4) * 0.25
+    flutter *= 0.6 + 0.4 * np.sin(2 * np.pi * 18 * tt)
+    return fade(norm(pop + flutter, -4))
+
+
+def whirl():
+    """Spin: fast rising-falling whoosh."""
+    s = sweep_noise(0.55, 400, 3500, q=2.2, shape=lambda u: np.sin(np.pi * u) ** 1.5)
+    s *= 0.7 + 0.3 * np.sin(2 * np.pi * 14 * t(len(s) / SR))
+    return fade(norm(s, -6))
+
+
+def tick():
+    """Checklist tick: pencil mark + tiny ding."""
+    tt = t(0.25)
+    mark = bp(rng.standard_normal(len(tt)), 2000, 7000) * env_ad(len(tt), 0.001, 0.03) * 0.6
+    ding_ = np.sin(2 * np.pi * 2350 * tt) * env_ad(len(tt), 0.002, 0.08) * 0.35
+    return fade(norm(mark + ding_, -7))
+
+
+def thud():
+    """Sad sink: soft low thud."""
+    tt = t(0.4)
+    f = 55 + 40 * np.exp(-tt * 18)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * env_ad(len(tt), 0.003, 0.18, 3)
+    return fade(norm(lp(x, 900), -4))
+
+
 # ------------------------------------------------------------------ bed
 def bed(bpm=90, bars=8):
     """Kick / rim / shaker groove, no pitch content, swung 16ths, -12 dB peak."""
@@ -272,6 +349,8 @@ def main():
     for name, fn in [
         ("boing", boing), ("ding", ding), ("blip", blip), ("swish", swish), ("drip", drip),
         ("tear", tear), ("impact", impact),
+        ("dun", dun), ("glitch", glitch), ("typing", typing), ("confetti", confetti),
+        ("whirl", whirl), ("tick", tick), ("thud", thud),
     ]:
         save(sfx / f"{name}.wav", fn())
     print("SFX + bed written to 3-assets/sounds/sfx and 3-assets/sounds/beds")

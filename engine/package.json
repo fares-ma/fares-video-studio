@@ -10,10 +10,11 @@
     "audio:envelope": "node scripts/audio-envelope.mjs",
     "audio:finalize": "node scripts/finalize-audio.mjs",
     "render": "node scripts/render.mjs",
-    "prepare:poses": "python scripts/extract-poses.py && python scripts/extract-hands.py",
+    "prepare:poses": "python scripts/extract-poses.py && python scripts/extract-hands.py && python scripts/detect-lenses.py",
     "prepare:sfx": "python scripts/generate-sfx.py",
     "prepare:texture": "node scripts/generate-texture.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "library": "node scripts/library.mjs"
   },
   "dependencies": {
     "@fontsource/aref-ruqaa": "^5.3.1",

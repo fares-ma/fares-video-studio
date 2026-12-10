@@ -1,6 +1,8 @@
 import React from "react";
 import { interpolate, spring } from "remotion";
 import type { EmoteKind } from "../types/timeline";
+import { LENSES } from "../data/lensesManifest";
+import { FONTS } from "../tokens/fonts";
 import { COLORS } from "../tokens/theme";
 
 /**
@@ -19,6 +21,10 @@ interface EmoteProps {
   t: number;
   fps: number;
   size: number;
+  /** word(s) for the "speech" bubble */
+  text?: string;
+  /** current pose id (tears start under its lenses) */
+  pose?: string;
 }
 
 const stroke = { stroke: INK, strokeWidth: 9, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
@@ -41,7 +47,7 @@ function Heart({ x, y, s, fill = GOLD }: { x: number; y: number; s: number; fill
   );
 }
 
-export const Emote: React.FC<EmoteProps> = ({ kind, t, fps, size }) => {
+export const Emote: React.FC<EmoteProps> = ({ kind, t, fps, size, text, pose }) => {
   const pop = spring({ frame: t, fps, config: { damping: 10, stiffness: 220, mass: 0.6 } });
   const sec = t / fps;
   const wob = Math.sin(t * 0.25);
@@ -203,6 +209,147 @@ export const Emote: React.FC<EmoteProps> = ({ kind, t, fps, size }) => {
           </g>
         );
       });
+      break;
+    }
+    case "tears": {
+      const lenses = (pose && LENSES[pose]) || [[316, 394, 52], [481, 395, 52]];
+      body = lenses.map(([cx, cy, r], i) => {
+        const x0 = cx + (i === 0 ? -r * 0.35 : r * 0.35);
+        const y0 = cy + r * 0.9;
+        const flow = 40 + 120 * Math.min(1, t / 14);
+        return (
+          <g key={i}>
+            <path
+              d={`M ${x0 - 12} ${y0} Q ${x0 + (i ? 26 : -26)} ${y0 + flow * 0.5} ${x0 + (i ? 10 : -10)} ${y0 + flow} L ${x0 + (i ? 34 : -34)} ${y0 + flow} Q ${x0 + (i ? 46 : -46)} ${y0 + flow * 0.5} ${x0 + 12} ${y0} Z`}
+              fill="#8FD3FF"
+              stroke={INK}
+              strokeWidth={5}
+              opacity={0.92}
+            />
+            {[0, 1].map((d) => {
+              const cyc = ((t + d * 9) % 18) / 18;
+              return <circle key={d} cx={x0 + (i ? 22 : -22)} cy={y0 + flow + cyc * 60} r={7} fill="#8FD3FF" opacity={1 - cyc} />;
+            })}
+          </g>
+        );
+      });
+      break;
+    }
+    case "raincloud": {
+      const bob = Math.sin(t * 0.08) * 6;
+      body = (
+        <g transform={`translate(400 ${30 + bob}) scale(${pop})`}>
+          {[...Array(7)].map((_, i) => {
+            const cyc = ((t * 1.3 + i * 7) % 26) / 26;
+            return <line key={i} x1={-110 + i * 36} y1={50 + cyc * 120} x2={-118 + i * 36} y2={72 + cyc * 120} stroke="#8FD3FF" strokeWidth={6} strokeLinecap="round" opacity={1 - cyc} />;
+          })}
+          <path d="M -150 40 C -190 40 -190 -20 -140 -16 C -140 -70 -60 -80 -40 -40 C -20 -90 70 -90 80 -30 C 140 -50 180 10 140 40 Z" fill="#B8B8C0" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+        </g>
+      );
+      break;
+    }
+    case "dizzy": {
+      body = [0, 1, 2, 3].map((i) => {
+        const a = t * 0.12 + (i * Math.PI) / 2;
+        const x = 400 + Math.cos(a) * 200;
+        const y = 120 + Math.sin(a) * 50;
+        return <Star key={i} x={x} y={y} r={(22 + 6 * Math.sin(a)) * pop} rot={t * 4} fill={i % 2 ? CREAM : GOLD} />;
+      });
+      break;
+    }
+    case "fire": {
+      body = (
+        <g opacity={pop}>
+          {[-150, -75, 0, 75, 150].map((dx, i) => {
+            const h = 120 + 40 * Math.sin(t * 0.45 + i * 1.7) + (i === 2 ? 50 : 0);
+            const x = 400 + dx;
+            const y = 150 + Math.abs(dx) * 0.35;
+            const d = `M ${x - 40} ${y} Q ${x - 46} ${y - h * 0.5} ${x + 4 * Math.sin(t * 0.3 + i)} ${y - h} Q ${x + 46} ${y - h * 0.5} ${x + 40} ${y} Z`;
+            const d2 = `M ${x - 20} ${y} Q ${x - 22} ${y - h * 0.3} ${x} ${y - h * 0.55} Q ${x + 22} ${y - h * 0.3} ${x + 20} ${y} Z`;
+            return (
+              <g key={i}>
+                <path d={d} fill="#E2453C" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+                <path d={d2} fill={GOLD} />
+              </g>
+            );
+          })}
+        </g>
+      );
+      break;
+    }
+    case "thinking": {
+      body = (
+        <g transform={`translate(610 ${120 + wob * 4}) scale(${pop})`}>
+          <circle cx={-70} cy={120} r={12} fill={CREAM} stroke={INK} strokeWidth={6} />
+          <circle cx={-40} cy={80} r={20} fill={CREAM} stroke={INK} strokeWidth={6} />
+          <ellipse cx={30} cy={0} rx={110} ry={70} fill={CREAM} stroke={INK} strokeWidth={8} />
+          {[0, 1, 2].map((d) => (
+            <circle key={d} cx={-20 + d * 50} cy={0} r={13} fill={INK} opacity={0.25 + 0.75 * Math.max(0, Math.sin(t * 0.3 - d * 0.9))} />
+          ))}
+        </g>
+      );
+      break;
+    }
+    case "speech": {
+      const label = text ?? "!";
+      const w = Math.max(160, 60 + label.length * 40);
+      body = (
+        <g transform={`translate(${560 + w / 2} ${110 + wob * 3}) scale(${pop})`}>
+          <path d={`M ${-w / 2} -60 H ${w / 2} Q ${w / 2 + 24} -60 ${w / 2 + 24} -36 V 36 Q ${w / 2 + 24} 60 ${w / 2} 60 H ${-w / 2 + 70} L ${-w / 2 + 10} 110 L ${-w / 2 + 34} 60 H ${-w / 2} Q ${-w / 2 - 24} 60 ${-w / 2 - 24} 36 V -36 Q ${-w / 2 - 24} -60 ${-w / 2} -60 Z`} fill={CREAM} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+          <text x={0} y={4} textAnchor="middle" dominantBaseline="central" fontFamily={FONTS.display} fontWeight={700} fontSize={64} fill="#1B0309" direction="rtl">
+            {label}
+          </text>
+        </g>
+      );
+      break;
+    }
+    case "check":
+    case "cross": {
+      const ok = kind === "check";
+      body = (
+        <g transform={`translate(630 130) rotate(${-8 + wob * 3}) scale(${pop})`}>
+          <circle r={80} fill={ok ? "#4EC48E" : "#E2453C"} stroke={INK} strokeWidth={8} />
+          {ok ? (
+            <path d="M -38 2 L -10 32 L 42 -30" fill="none" stroke="#fff" strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" />
+          ) : (
+            <g stroke="#fff" strokeWidth={16} strokeLinecap="round">
+              <line x1={-32} y1={-32} x2={32} y2={32} />
+              <line x1={32} y1={-32} x2={-32} y2={32} />
+            </g>
+          )}
+        </g>
+      );
+      break;
+    }
+    case "halo": {
+      const glow = 0.6 + 0.4 * Math.sin(t * 0.2);
+      body = (
+        <g transform={`translate(400 ${70 + Math.sin(t * 0.1) * 6}) scale(${pop})`}>
+          <ellipse rx={150} ry={34} fill="none" stroke={GOLD} strokeWidth={26} opacity={0.25 * glow} />
+          <ellipse rx={150} ry={34} fill="none" stroke={GOLD} strokeWidth={14} />
+          <ellipse rx={150} ry={34} fill="none" stroke={INK} strokeWidth={4} opacity={0.6} />
+        </g>
+      );
+      break;
+    }
+    case "steam": {
+      body = [210, 590].map((x, i) =>
+        [0, 1, 2].map((d) => {
+          const cyc = ((t + d * 8 + i * 4) % 24) / 24;
+          return (
+            <circle
+              key={`${i}-${d}`}
+              cx={x + (i ? 1 : -1) * cyc * 70}
+              cy={300 - cyc * 140}
+              r={14 + cyc * 26}
+              fill="#F2F2F2"
+              stroke={INK}
+              strokeWidth={5}
+              opacity={(1 - cyc) * pop}
+            />
+          );
+        }),
+      );
       break;
     }
   }

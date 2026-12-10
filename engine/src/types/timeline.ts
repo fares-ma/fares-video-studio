@@ -27,7 +27,14 @@ export type SfxName =
   | "swish"
   | "drip"
   | "tear"
-  | "impact";
+  | "impact"
+  | "dun"
+  | "glitch"
+  | "typing"
+  | "confetti"
+  | "whirl"
+  | "tick"
+  | "thud";
 
 export interface WordToken {
   text: string;
@@ -67,7 +74,15 @@ export interface PoseCue {
   react?: ReactionKind;
   /** Cartoon emote drawn around the head while this cue is active */
   emote?: EmoteKind;
+  /** text inside the "speech" emote bubble (a word or two) */
+  emoteText?: string;
+  /** Cartoon eyes drawn inside the glasses (front-facing poses, see lensesManifest) */
+  eyes?: EyeKind;
 }
+
+/** spiral: dizzy · stars: amazed · x: done/dead · teary: touched · hearts: love ·
+ *  tiny: shocked pinpoint pupils · sparkle: anime shine · side: looking sideways */
+export type EyeKind = "spiral" | "stars" | "x" | "teary" | "hearts" | "tiny" | "sparkle" | "side";
 
 /**
  *  pop:    springs in from the wrist (default)
@@ -75,7 +90,21 @@ export interface PoseCue {
  *  beat:   bounces on the voice (talking gestures)
  *  shake:  quick nervous shake
  */
-export type HandMotion = "pop" | "wave" | "beat" | "shake";
+export type HandMotion =
+  | "pop"
+  | "wave"
+  | "beat"
+  | "shake"
+  /** punch toward the viewer on entry (pointing, "you!") */
+  | "thrust"
+  /** keeps tapping down, like counting or knocking */
+  | "tap"
+  /** slides side to side (no-no, "kind of") */
+  | "swipe"
+  /** rises in from below and stays (presenting) */
+  | "raise"
+  /** slow dreamy drift */
+  | "drift";
 
 export interface HandCue {
   id: HandId;
@@ -86,7 +115,29 @@ export interface HandCue {
 
 /** jump: hop up; shake: no-no head shake; nod: yes nod; tilt: curious tilt;
  *  squash: squash & stretch punch; recoil: jolt back (shock) */
-export type ReactionKind = "jump" | "shake" | "nod" | "tilt" | "squash" | "recoil";
+export type ReactionKind =
+  | "jump"
+  | "shake"
+  | "nod"
+  | "tilt"
+  | "squash"
+  | "recoil"
+  /** punch-in on the face, held, tiny shake (dramatic look) */
+  | "dramaZoom"
+  /** full 360 spin with a hop (joy, done!) */
+  | "spin"
+  /** sinks down and droops (sad, defeated) */
+  | "sink"
+  /** keeps shivering (cold, scared, anxious) */
+  | "shiver"
+  /** slides in from below the frame edge, tilted (peeking, secret) */
+  | "peek"
+  /** keeps bouncing happily on the beat */
+  | "happyBounce"
+  /** keeps floating up and down (zen, dreamy) */
+  | "float"
+  /** leans in toward the viewer and stays (listen up) */
+  | "leanIn";
 
 export type EmoteKind =
   | "sweat"
@@ -99,7 +150,17 @@ export type EmoteKind =
   | "hearts"
   | "shock"
   | "zzz"
-  | "music";
+  | "music"
+  | "tears"
+  | "raincloud"
+  | "dizzy"
+  | "fire"
+  | "thinking"
+  | "speech"
+  | "check"
+  | "cross"
+  | "halo"
+  | "steam";
 
 export type DoodleKind =
   | "arrow"
@@ -163,6 +224,40 @@ export type UICardSpec =
       itemsAtSec?: number[];
     }
   | {
+      /** AI chat: bubbles appear in turn, the assistant's reply types itself out */
+      kind: "chat";
+      title?: string;
+      messages: { from: "me" | "ai"; text: string; atSec?: number }[];
+    }
+  | {
+      /**
+       * A screenshot inside a browser or phone frame; a cursor travels to
+       * `focus` and clicks, then the view zooms into that spot.
+       */
+      kind: "screen";
+      frame: "browser" | "phone";
+      src: string;
+      url?: string;
+      /** point of interest, 0..1 of the image (x, y) */
+      focus?: { x: number; y: number; zoom?: number; atSec?: number };
+    }
+  | {
+      /** Wall calendar: days get crossed out, big "N days left" */
+      kind: "countdown";
+      daysLeft: number;
+      label?: string;
+      /** how many days get crossed during this beat */
+      crossDays?: number;
+    }
+  | {
+      /** To-do list ticking items off one by one */
+      kind: "checklist";
+      title?: string;
+      items: { text: string; done?: boolean }[];
+      /** when each done item gets its tick (seconds from scene start) */
+      tickAtSec?: number[];
+    }
+  | {
       /**
        * A messy pile of photos / sticky notes tossed in one by one, that snaps
        * into a neat grid all at once at `snapAtSec`.
@@ -175,6 +270,25 @@ export type UICardSpec =
       snapAtSec: number;
       columns?: number;
     };
+
+export type FxKind =
+  /** paper confetti burst from the bottom corners */
+  | "confetti"
+  /** anime speed lines radiating from the centre */
+  | "speedLines"
+  /** dark frame with a spotlight on the mascot */
+  | "spotlight"
+  /** digital glitch: RGB split + slice jitter */
+  | "glitch"
+  /** sad rain over everything */
+  | "rain";
+
+export interface FxCue {
+  kind: FxKind;
+  /** seconds from the scene start */
+  atSec: number;
+  durationSec?: number;
+}
 
 export interface ScatterItem {
   /** caption / sticky-note text */
@@ -237,6 +351,8 @@ export interface SceneSpec {
   ornamentRevealSec?: number;
   /** Headline font override for this scene */
   headlineFont?: "calligraphy";
+  /** Full-frame effects over the scene (see FxLayer) */
+  fx?: FxCue[];
   /** Punchline hits: camera shake + flash (+ an "impact" SFX added automatically) */
   impacts?: { atSec: number; strength?: number }[];
   /** Turns this beat into the closing "follow me" card */

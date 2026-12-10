@@ -9,6 +9,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { BackgroundLayer } from "./components/BackgroundLayer";
+import { activeFx, FxLayer, glitchStyle } from "./components/FxLayer";
 import { HookBanner } from "./components/HookBanner";
 import { TransitionOverlay } from "./components/TransitionOverlay";
 import { MascotTrack } from "./components/MascotTrack";
@@ -69,7 +70,7 @@ export const ReelComposition: React.FC<ReelCompositionProps> = ({ timeline }) =>
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      <AbsoluteFill style={{ transform: shake, transformOrigin: "50% 45%" }}>
+      <AbsoluteFill style={{ transform: shake, transformOrigin: "50% 45%", ...glitchStyle(activeFx(scenes, frame, fps), frame) }}>
       <BackgroundLayer cameraX={cam.x} cameraY={cam.y} zoom={cam.zoom} />
 
       {timeline.audio ? <Audio src={staticFile(timeline.audio)} volume={1} /> : null}
@@ -127,6 +128,7 @@ export const ReelComposition: React.FC<ReelCompositionProps> = ({ timeline }) =>
       {hit > 0.05 ? (
         <AbsoluteFill style={{ backgroundColor: "#F2E6D8", opacity: Math.min(0.42, hit * 0.42) * (hit > 0.7 ? 1 : 0.5), mixBlendMode: "screen" }} />
       ) : null}
+      <FxLayer scenes={scenes} />
       <TransitionOverlay kind={camScene.transition} p={coverP} />
       {timeline.hookBanner ? <HookBanner {...timeline.hookBanner} /> : null}
 

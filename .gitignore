@@ -9,3 +9,6 @@ engine/.remotion/
 1-episodes/*/recording.*
 1-episodes/*/publish/*.mp4
 1-episodes/*/publish/*.png
+
+# catalog video (regenerate with npm run library)
+4-docs/library/*.mp4

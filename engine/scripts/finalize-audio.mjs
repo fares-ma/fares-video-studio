@@ -4,7 +4,7 @@
 // master (-14 LUFS). Platforms then play it quieter than the reels around it.
 // Two-pass EBU R128 loudnorm (linear mode) -> -14 LUFS integrated, -1.5 dBTP.
 //
-// Usage: node scripts/finalize-audio.mjs out/intro-reel-v3.mp4 [out/intro-reel-v3-final.mp4]
+// Usage: node scripts/finalize-audio.mjs <in.mp4> [out.mp4] [--lufs -14]
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
@@ -21,13 +21,16 @@ function ffmpegBin() {
   return "ffmpeg";
 }
 
-const [input, outArg] = process.argv.slice(2);
+const argv = process.argv.slice(2);
+const li = argv.indexOf("--lufs");
+const lufsTarget = li >= 0 ? Number(argv[li + 1]) : -14;
+const [input, outArg] = argv.filter((a, i) => !a.startsWith("--") && i !== li + 1);
 if (!input) {
   console.error("Usage: node scripts/finalize-audio.mjs <in.mp4> [out.mp4]");
   process.exit(1);
 }
 const output = outArg ?? input.replace(/\.mp4$/i, "-final.mp4");
-const TARGET = { I: -14, TP: -1.5, LRA: 11 };
+const TARGET = { I: lufsTarget, TP: -1.5, LRA: 11 };
 const ff = ffmpegBin();
 
 const measure = (file) => {
