@@ -34,8 +34,8 @@ const WindowDots: React.FC<{ title: string; badge?: string }> = ({
     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
       <span
         style={{
-          width: 11,
-          height: 11,
+          width: 15,
+          height: 15,
           borderRadius: "50%",
           backgroundColor: "#E05A5A",
           display: "inline-block",
@@ -43,8 +43,8 @@ const WindowDots: React.FC<{ title: string; badge?: string }> = ({
       />
       <span
         style={{
-          width: 11,
-          height: 11,
+          width: 15,
+          height: 15,
           borderRadius: "50%",
           backgroundColor: COLORS.textHighlight,
           display: "inline-block",
@@ -52,8 +52,8 @@ const WindowDots: React.FC<{ title: string; badge?: string }> = ({
       />
       <span
         style={{
-          width: 11,
-          height: 11,
+          width: 15,
+          height: 15,
           borderRadius: "50%",
           backgroundColor: "#4EC48E",
           display: "inline-block",
@@ -65,7 +65,7 @@ const WindowDots: React.FC<{ title: string; badge?: string }> = ({
           marginLeft: 10,
           fontFamily: FONTS.mono,
           fontWeight: 500,
-          fontSize: 20,
+          fontSize: 26,
           color: COLORS.textSecondary,
         }}
       >
@@ -78,7 +78,7 @@ const WindowDots: React.FC<{ title: string; badge?: string }> = ({
         style={{
           fontFamily: FONTS.mono,
           fontWeight: 700,
-          fontSize: 18,
+          fontSize: 22,
           color: "#1B0309",
           backgroundColor: COLORS.textHighlight,
           padding: "4px 12px",
@@ -111,11 +111,11 @@ export const TechUICard: React.FC<TechUICardProps> = ({
 
   const baseCardStyle: React.CSSProperties = {
     width: "100%",
-    maxWidth: 790,
+    maxWidth: 880,
     backgroundColor: COLORS.bgCardDark,
     border: `1.5px solid ${COLORS.bgCardBorder}`,
     borderRadius: 26,
-    padding: "22px 26px",
+    padding: "28px 34px",
     boxShadow:
       "0 24px 52px rgba(10, 1, 4, 0.72), 0 0 0 1px rgba(242, 169, 59, 0.08)",
     transform: `translateY(${translateY + idleFloat}px) scale(${scale})`,
@@ -140,8 +140,8 @@ export const TechUICard: React.FC<TechUICardProps> = ({
           style={{
             fontFamily: FONTS.body,
             fontWeight: 500,
-            fontSize: 30,
-            lineHeight: 1.55,
+            fontSize: 40,
+            lineHeight: 1.5,
             color: COLORS.textPunchline,
             unicodeBidi: "plaintext",
           }}
@@ -151,7 +151,7 @@ export const TechUICard: React.FC<TechUICardProps> = ({
             style={{
               display: "inline-block",
               width: 3,
-              height: 28,
+              height: 38,
               backgroundColor: COLORS.textHighlight,
               marginInlineStart: 4,
               verticalAlign: "middle",
@@ -170,7 +170,7 @@ export const TechUICard: React.FC<TechUICardProps> = ({
               border: "1px solid rgba(242, 169, 59, 0.35)",
               fontFamily: FONTS.mono,
               fontWeight: 700,
-              fontSize: 22,
+              fontSize: 28,
               color: COLORS.textHighlight,
             }}
           >
@@ -198,9 +198,10 @@ export const TechUICard: React.FC<TechUICardProps> = ({
           style={{
             fontFamily: FONTS.mono,
             fontWeight: 700,
-            fontSize: 26,
-            lineHeight: 1.5,
+            fontSize: 34,
+            lineHeight: 1.45,
             color: COLORS.textHighlight,
+            wordBreak: "break-word",
           }}
         >
           <span style={{ color: COLORS.textSecondary, marginRight: 10 }}>$</span>
@@ -213,7 +214,7 @@ export const TechUICard: React.FC<TechUICardProps> = ({
               marginTop: 10,
               fontFamily: FONTS.mono,
               fontWeight: 500,
-              fontSize: 22,
+              fontSize: 28,
               color: "#6EE7B7",
               opacity: interpolate(localFrame, [36, 44], [0, 1], {
                 extrapolateRight: "clamp",
@@ -245,7 +246,8 @@ export const TechUICard: React.FC<TechUICardProps> = ({
             style={{
               fontFamily: FONTS.display,
               fontWeight: 700,
-              fontSize: 34,
+              fontSize: 46,
+              lineHeight: 1.3,
               color: COLORS.textPunchline,
             }}
           >
@@ -257,7 +259,7 @@ export const TechUICard: React.FC<TechUICardProps> = ({
                 marginTop: 6,
                 fontFamily: FONTS.body,
                 fontWeight: 500,
-                fontSize: 24,
+                fontSize: 30,
                 color: COLORS.textSecondary,
               }}
             >
@@ -270,10 +272,10 @@ export const TechUICard: React.FC<TechUICardProps> = ({
           style={{
             fontFamily: FONTS.mono,
             fontWeight: 700,
-            fontSize: 64,
+            fontSize: 108,
             lineHeight: 1,
             color: COLORS.textHighlight,
-            textShadow: "0 4px 0 #140207",
+            textShadow: "0 6px 0 #140207",
           }}
         >
           {card.metric}
@@ -295,7 +297,7 @@ export const TechUICard: React.FC<TechUICardProps> = ({
         >
           <div
             style={{
-              padding: "16px 18px",
+              padding: "20px 22px",
               borderRadius: 16,
               backgroundColor: "rgba(255,255,255,0.04)",
               border: "1px solid rgba(255,255,255,0.08)",
@@ -305,7 +307,7 @@ export const TechUICard: React.FC<TechUICardProps> = ({
               style={{
                 fontFamily: FONTS.body,
                 fontWeight: 600,
-                fontSize: 22,
+                fontSize: 28,
                 color: COLORS.textSecondary,
               }}
             >
@@ -316,7 +318,7 @@ export const TechUICard: React.FC<TechUICardProps> = ({
                 marginTop: 8,
                 fontFamily: FONTS.display,
                 fontWeight: 700,
-                fontSize: 30,
+                fontSize: 40,
                 color: "#9A9AA3",
               }}
             >
@@ -325,7 +327,7 @@ export const TechUICard: React.FC<TechUICardProps> = ({
           </div>
           <div
             style={{
-              padding: "16px 18px",
+              padding: "20px 22px",
               borderRadius: 16,
               backgroundColor: "rgba(242, 169, 59, 0.12)",
               border: "1.5px solid rgba(242, 169, 59, 0.45)",
@@ -335,7 +337,7 @@ export const TechUICard: React.FC<TechUICardProps> = ({
               style={{
                 fontFamily: FONTS.body,
                 fontWeight: 600,
-                fontSize: 22,
+                fontSize: 28,
                 color: COLORS.textHighlight,
               }}
             >
@@ -346,13 +348,52 @@ export const TechUICard: React.FC<TechUICardProps> = ({
                 marginTop: 8,
                 fontFamily: FONTS.display,
                 fontWeight: 700,
-                fontSize: 30,
+                fontSize: 40,
                 color: COLORS.textPunchline,
               }}
             >
               {card.rightValue}
             </div>
           </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (card.kind === "list") {
+    return (
+      <div style={baseCardStyle}>
+        {card.title ? <WindowDots title={card.title} /> : null}
+        <div dir="rtl" lang="ar" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          {card.items.map((item, i) => {
+            const at = card.itemsAtSec?.[i] !== undefined
+              ? Math.round(card.itemsAtSec[i] * fps) - delayFrames - 2
+              : 6 + i * 6;
+            const t = interpolate(localFrame, [at, at + 7], [0, 1], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            });
+            return (
+              <div
+                key={item}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 16,
+                  opacity: t,
+                  transform: `translateX(${(1 - t) * -30}px)`,
+                  fontFamily: FONTS.body,
+                  fontWeight: 600,
+                  fontSize: 38,
+                  color: COLORS.textPunchline,
+                  unicodeBidi: "plaintext",
+                }}
+              >
+                <span style={{ width: 14, height: 14, borderRadius: 4, backgroundColor: COLORS.textHighlight, flex: "none" }} />
+                {item}
+              </div>
+            );
+          })}
         </div>
       </div>
     );
@@ -377,7 +418,7 @@ export const TechUICard: React.FC<TechUICardProps> = ({
           style={{
             marginTop: 12,
             fontFamily: FONTS.body,
-            fontSize: 22,
+            fontSize: 28,
             color: COLORS.textSecondary,
             textAlign: "center",
           }}

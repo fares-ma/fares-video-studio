@@ -9,6 +9,7 @@ import "@fontsource/jetbrains-mono/700.css";
 
 export const FONTS = {
   display: "'Readex Pro', sans-serif",
+  displayWeight: 700,
   body: "'IBM Plex Sans Arabic', sans-serif",
   mono: "'JetBrains Mono', monospace",
 } as const;

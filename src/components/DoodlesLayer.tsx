@@ -57,6 +57,17 @@ const PATH_DATA: Record<
       { d: "M42 32 Q 140 20 228 29", len: 190 },
     ],
   },
+  heart: {
+    viewBox: "0 0 120 110",
+    paths: [{ d: "M60 98 C 18 70, 6 44, 20 24 C 34 6, 56 14, 60 32 C 64 14, 86 6, 100 24 C 114 44, 102 70, 60 98 Z", len: 330 }],
+  },
+  dashArrow: {
+    viewBox: "0 0 160 160",
+    paths: [
+      { d: "M20 20 C 80 10, 130 50, 128 122", len: 190 },
+      { d: "M104 104 L 128 128 L 148 98", len: 70 },
+    ],
+  },
   burst: {
     viewBox: "0 0 120 120",
     paths: [
@@ -108,8 +119,8 @@ export const DoodlesLayer: React.FC<DoodlesLayerProps> = ({
           <svg
             key={`${doodle.kind}-${idx}`}
             viewBox={def.viewBox}
-            width={110 * scale}
-            height={110 * scale}
+            width={135 * scale}
+            height={135 * scale}
             style={{
               position: "absolute",
               left: doodle.x,
@@ -130,7 +141,7 @@ export const DoodlesLayer: React.FC<DoodlesLayerProps> = ({
                   d={p.d}
                   fill="none"
                   stroke={strokeColor}
-                  strokeWidth={6}
+                  strokeWidth={7}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeDasharray={p.len}

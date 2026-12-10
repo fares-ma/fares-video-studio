@@ -1,55 +1,45 @@
 import React from "react";
-import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, staticFile, useCurrentFrame } from "remotion";
 import { COLORS } from "../tokens/theme";
 
 interface BackgroundLayerProps {
-  /** Subtle camera shift from active scene progress for 2.5D parallax */
-  parallaxX?: number;
-  parallaxY?: number;
+  /** camera world position — the paper grain scrolls with it (far layer parallax) */
+  cameraX: number;
+  cameraY: number;
+  zoom: number;
 }
 
-export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({
-  parallaxX = 0,
-  parallaxY = 0,
-}) => {
+export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({ cameraX, cameraY, zoom }) => {
   const frame = useCurrentFrame();
-  // Very subtle alive glow drift
-  const glowShiftY = interpolate(Math.sin(frame * 0.03), [-1, 1], [-18, 18]);
+  const glowY = 44 + Math.sin(frame * 0.03) * 1.2;
+  const grainSize = 1080 * (0.85 + 0.15 * zoom);
 
   return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: COLORS.bgPrimary,
-        overflow: "hidden",
-      }}
-    >
-      {/* Deep burgundy radial studio lighting + edge vignette */}
+    <AbsoluteFill style={{ backgroundColor: COLORS.bgPrimary, overflow: "hidden" }}>
+      {/* burgundy studio light + vignette (screen-space, stays put like a lens) */}
       <AbsoluteFill
         style={{
-          background: `radial-gradient(ellipse 80% 62% at ${50 + parallaxX * 0.03}% ${
-            44 + parallaxY * 0.02 + glowShiftY * 0.05
-          }%, ${COLORS.bgCenterGlow} 0%, ${COLORS.bgPrimary} 52%, ${COLORS.bgVignette} 100%)`,
+          background: `radial-gradient(ellipse 85% 60% at 50% ${glowY}%, ${COLORS.bgCenterGlow} 0%, ${COLORS.bgPrimary} 55%, ${COLORS.bgVignette} 100%)`,
         }}
       />
-
-      {/* Tactile paper cardstock grain texture */}
+      {/* paper grain: tiles infinitely and drifts at 35% of the camera speed */}
       <AbsoluteFill
         style={{
-          transform: `translate(${parallaxX * 0.12}px, ${parallaxY * 0.12}px) scale(1.06)`,
+          backgroundImage: `url(${staticFile("textures/paper.png")})`,
+          backgroundSize: `${grainSize}px auto`,
+          backgroundPosition: `${-cameraX * 0.35}px ${-cameraY * 0.35}px`,
+          backgroundRepeat: "repeat",
           mixBlendMode: "overlay",
-          opacity: 0.11,
-          pointerEvents: "none",
+          opacity: 0.14,
         }}
-      >
-        <Img
-          src={staticFile("textures/paper.png")}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-          }}
-        />
-      </AbsoluteFill>
+      />
+      {/* lens vignette on top of the grain */}
+      <AbsoluteFill
+        style={{
+          background:
+            "radial-gradient(ellipse 120% 80% at 50% 45%, rgba(0,0,0,0) 55%, rgba(12,1,5,0.55) 100%)",
+        }}
+      />
     </AbsoluteFill>
   );
 };
