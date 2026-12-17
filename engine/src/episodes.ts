@@ -1,5 +1,6 @@
 import type { CoverProps } from "./compositions/Cover";
 import { introReelTimeline } from "./data/timelines/00-intro-reel";
+import { dotnetAgentFramework2027Timeline } from "./data/timelines/02-dotnet-agent-framework-2027";
 import type { ReelTimeline } from "./types/timeline";
 
 /**
@@ -22,6 +23,15 @@ export const EPISODES: Episode[] = [
       kicker: "الحلقة 0 · مين أنا؟",
       lines: [{ text: "قبل الجيش" }, { text: "بـ 5 أسابيع", gold: true }],
       pose: "24_nervous_sweat",
+    },
+  },
+  {
+    slug: "02-dotnet-agent-framework-2027",
+    timeline: dotnetAgentFramework2027Timeline,
+    cover: {
+      kicker: "الحلقة 2 · يوميات مبرمج",
+      lines: [{ text: "خطة 2027" }, { text: "\u200E.NET + AI", gold: true }],
+      pose: "04_excited_amazed",
     },
   },
 ];

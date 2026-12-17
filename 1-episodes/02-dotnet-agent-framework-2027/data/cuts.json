@@ -1,0 +1,259 @@
+{
+  "rawDurationSec": 393.787,
+  "outDurationSec": 176.958,
+  "lufs": -14.34,
+  "truePeakDbtp": -1.5,
+  "segments": [
+    {
+      "id": "01-cold-open",
+      "label": "[SLOW] Cold Open: التوجه العام في 2027",
+      "spans": [
+        [
+          191.8,
+          200.14
+        ]
+      ],
+      "speed": 1,
+      "outStartSec": 0,
+      "outEndSec": 7.55,
+      "durationSec": 7.55,
+      "holdAfterSec": 0.24
+    },
+    {
+      "id": "02-intro-daily",
+      "label": "[FAST] السلام عليكم + اليوميات + تحديثات الخطة",
+      "spans": [
+        [
+          0.45,
+          2.05
+        ],
+        [
+          5.22,
+          15.59
+        ],
+        [
+          15.86,
+          17.3
+        ],
+        [
+          24.21,
+          29.95
+        ]
+      ],
+      "speed": 1.21,
+      "outStartSec": 7.79,
+      "outEndSec": 20.435,
+      "durationSec": 12.645,
+      "holdAfterSec": 0.12
+    },
+    {
+      "id": "03-background-career",
+      "label": "[FAST] الخلفية المهنية كاملة (Link, FodwaShop, DEPI, .NET MAUI, Tawjeh)",
+      "spans": [
+        [
+          56.8,
+          70.77
+        ],
+        [
+          71.21,
+          73.4
+        ],
+        [
+          73.88,
+          75
+        ],
+        [
+          80.2,
+          81.28
+        ],
+        [
+          81.91,
+          102.88
+        ],
+        [
+          104.05,
+          109.33
+        ]
+      ],
+      "speed": 1.22,
+      "outStartSec": 20.555,
+      "outEndSec": 50.72,
+      "durationSec": 30.165,
+      "holdAfterSec": 0.14
+    },
+    {
+      "id": "04-dotnet-core-reveal",
+      "label": "[SLOW] استنتجتوا إن أنا .NET Developer لحد الصميم",
+      "spans": [
+        [
+          109.33,
+          118.86
+        ]
+      ],
+      "speed": 1,
+      "outStartSec": 50.86,
+      "outEndSec": 58.99,
+      "durationSec": 8.13,
+      "holdAfterSec": 0.16
+    },
+    {
+      "id": "05-invest-2027",
+      "label": "[MED] استثماري وخطة 2027",
+      "spans": [
+        [
+          122.52,
+          134.18
+        ]
+      ],
+      "speed": 1.14,
+      "outStartSec": 59.15,
+      "outEndSec": 67.376,
+      "durationSec": 8.226,
+      "holdAfterSec": 0.14
+    },
+    {
+      "id": "06-ai-2026-hype",
+      "label": "[FAST] AI في 2026 و 2027 + مش هتناقش في MCPs/Skills + أفتح ليك أبواب",
+      "spans": [
+        [
+          138.48,
+          156.78
+        ],
+        [
+          170.15,
+          184.08
+        ],
+        [
+          186.19,
+          188.54
+        ]
+      ],
+      "speed": 1.22,
+      "outStartSec": 67.516,
+      "outEndSec": 93,
+      "durationSec": 25.484,
+      "holdAfterSec": 0.24
+    },
+    {
+      "id": "07-shift-2027-reveal",
+      "label": "[SLOW] كل الشركات تعمل LLMs و Tools خاصة بيها",
+      "spans": [
+        [
+          200.14,
+          205.4
+        ]
+      ],
+      "speed": 1,
+      "outStartSec": 93.24,
+      "outEndSec": 97.42,
+      "durationSec": 4.18,
+      "holdAfterSec": 0.16
+    },
+    {
+      "id": "08-companies-backend-rag",
+      "label": "[FAST] الشركات الأجنبية والعربية + ربط Backend بالـ LLM والـ RAG",
+      "spans": [
+        [
+          213.28,
+          220.66
+        ],
+        [
+          247.93,
+          268.86
+        ]
+      ],
+      "speed": 1.21,
+      "outStartSec": 97.58,
+      "outEndSec": 117.961,
+      "durationSec": 20.381,
+      "holdAfterSec": 0.14
+    },
+    {
+      "id": "09-past-apis",
+      "label": "[FAST] زمان OpenAI و Anthropic (بعد حذف غلطة 'الجزء ده لأ')",
+      "spans": [
+        [
+          278.65,
+          292.99
+        ]
+      ],
+      "speed": 1.2,
+      "outStartSec": 118.101,
+      "outEndSec": 128.188,
+      "durationSec": 10.088,
+      "holdAfterSec": 0.24
+    },
+    {
+      "id": "10-agent-framework-reveal",
+      "label": "[SLOW] كشف Microsoft Agent Framework",
+      "spans": [
+        [
+          292.99,
+          302.39
+        ]
+      ],
+      "speed": 1,
+      "outStartSec": 128.428,
+      "outEndSec": 136.198,
+      "durationSec": 7.77,
+      "holdAfterSec": 0.18
+    },
+    {
+      "id": "11-pivot-dotnet11",
+      "label": "[MED] Semantic Kernel -> تحديثات .NET 11 + نظرة أعمق",
+      "spans": [
+        [
+          312.91,
+          333.82
+        ],
+        [
+          338.28,
+          344.2
+        ]
+      ],
+      "speed": 1.17,
+      "outStartSec": 136.378,
+      "outEndSec": 156.929,
+      "durationSec": 20.551,
+      "holdAfterSec": 0.14
+    },
+    {
+      "id": "12-execution-plan",
+      "label": "[FAST] خطة التنفيذ الكاملة: تعمق + MVPs للـ CV + مشاريع و Tricks",
+      "spans": [
+        [
+          344.63,
+          350.68
+        ],
+        [
+          351.6,
+          354.66
+        ],
+        [
+          361.49,
+          367.85
+        ]
+      ],
+      "speed": 1.22,
+      "outStartSec": 157.069,
+      "outEndSec": 168.208,
+      "durationSec": 11.139,
+      "holdAfterSec": 0.16
+    },
+    {
+      "id": "13-outro",
+      "label": "[SLOW] الختام: مستني آراءكم + لايك وسبسكرايب",
+      "spans": [
+        [
+          381.93,
+          393.3
+        ]
+      ],
+      "speed": 1,
+      "outStartSec": 168.368,
+      "outEndSec": 176.958,
+      "durationSec": 8.59,
+      "holdAfterSec": 0
+    }
+  ]
+}

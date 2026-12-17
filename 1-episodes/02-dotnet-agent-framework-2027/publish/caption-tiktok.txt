@@ -1,0 +1,10 @@
+﻿التوجه في 2027 مش مجرد شات أو MCPs… الشركات بتبني الـ AI الخاص بيها 🚀
+
+أنا فارس، .NET Developer، ودي خطتي في 2027 بعد تحديثات .NET 11 و Microsoft Agent Framework:
+1️⃣ فهم إزاي نربط الـ Backend بالـ Custom LLMs والـ RAG والـ Tools
+2️⃣ التعمق في Microsoft Agent Framework
+3️⃣ بناء MVPs بسيطة للـ CV ومشاركة المشاريع والـ Tricks هنا معاكم
+
+لو انت Backend أو .NET Developer بتجهّز لـ 2027… شاركني رأيك وبتذاكر إيه الفترة دي 👇
+
+#dotnet #microsoft #ai #agenticai #برمجة #مطورين #ذكاء_اصطناعي #خريجين #مصر #techtok #fyp

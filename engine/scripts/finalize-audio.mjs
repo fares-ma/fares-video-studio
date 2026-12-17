@@ -24,7 +24,7 @@ function ffmpegBin() {
 const argv = process.argv.slice(2);
 const li = argv.indexOf("--lufs");
 const lufsTarget = li >= 0 ? Number(argv[li + 1]) : -14;
-const [input, outArg] = argv.filter((a, i) => !a.startsWith("--") && i !== li + 1);
+const [input, outArg] = argv.filter((a, i) => !a.startsWith("--") && (li < 0 || i !== li + 1));
 if (!input) {
   console.error("Usage: node scripts/finalize-audio.mjs <in.mp4> [out.mp4]");
   process.exit(1);
@@ -42,6 +42,6 @@ const measure = (file) => {
 const m = measure(input);
 console.log(`in : ${m.input_i} LUFS, ${m.input_tp} dBTP, LRA ${m.input_lra}`);
 const af = `loudnorm=I=${TARGET.I}:TP=${TARGET.TP}:LRA=${TARGET.LRA}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true,aresample=48000`;
-execFileSync(ff, ["-y", "-v", "error", "-i", input, "-c:v", "copy", "-af", af, "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", output]);
+execFileSync(ff, ["-y", "-v", "error", "-i", input, "-c:v", "copy", "-af", af, "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", output]);
 const o = measure(output);
 console.log(`out: ${o.input_i} LUFS, ${o.input_tp} dBTP -> ${output}`);

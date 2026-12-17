@@ -6,6 +6,7 @@ engine/.remotion/
 *.log
 
 # big binaries: kept on disk, outside git (keep your own backup of recordings!)
+/*.wav
 1-episodes/*/recording.*
 1-episodes/*/publish/*.mp4
 1-episodes/*/publish/*.png

@@ -52,7 +52,7 @@ run(npx, ["remotion", "still", bundle, `${slug}-cover`, path.join(publish, "cove
 if (!args.includes("--cover")) {
   console.log("• video (this takes a few minutes)");
   const raw = path.join("out", `${slug}-raw.mp4`);
-  run(npx, ["remotion", "render", bundle, slug, raw, "--concurrency=4", "--log=error"]);
+  run(npx, ["remotion", "render", bundle, slug, raw, "--concurrency=4", "--crf=25", "--x264-preset=slow", "--pixel-format=yuv420p", "--log=error"]);
   run("node", ["scripts/finalize-audio.mjs", raw, path.join(publish, `${slug}.mp4`)]);
 }
 

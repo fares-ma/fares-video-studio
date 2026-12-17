@@ -1,0 +1,9 @@
+﻿الحلقة 2 · خطة 2027: .NET + Microsoft Agent Framework ⚙️✨
+
+كل الناس في 2026 بتتكلم عن MCPs و Skills… لكن التوجه الأهم اللي داخلين عليه في 2027 هو إن الشركات نفسها بتبني LLMs و Tools خاصة بيها، وكمطور Backend محتاج تعرف إزاي تربط سيستم الشركة بالـ AI والـ RAG.
+
+بعد تحديثات .NET 11، قررت أركّز استثماري الجاي على Microsoft Agent Framework، وأبني MVPs عملية وأشارككم كل اللي بتعلمه هنا.
+
+💬 قولي في الكومنتات: شايف مستقبل مطوري الـ Backend مع الـ AI رايح فين في 2027؟
+
+#dotnet #dotnet11 #microsoftagentframework #backend #ai #agenticai #برمجة #يوميات_مبرمج #مصر #تطوير_البرمجيات #devlife
